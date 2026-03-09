@@ -1,0 +1,20 @@
+# Node/Frontend
+node_modules/
+dist/
+build/
+.DS_Store
+
+# Python/Backend
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Databases and Uploads
+backend/data/chroma_db/
+backend/data/uploads/
+*.sqlite3
+
+# Environment
+.env
