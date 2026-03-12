@@ -24,17 +24,15 @@ class User(Base):
 # --- 2. UPDATED: COMPARISON PROJECTS TABLE ---
 class ComparisonProject(Base):
     __tablename__ = "comparison_projects"
-    
     id = Column(String, primary_key=True, default=generate_uuid)
     project_name = Column(String(500))
-    
-    # -- NEW: Is project ka malik (owner) kaun hai? --
     user_id = Column(String, ForeignKey("users.id"), nullable=False)
     owner = relationship("User", back_populates="projects")
-    
+    service_line = Column(String(100), nullable=True)
+    sdlc_model = Column(String(100), nullable=True)
+    llm_model = Column(String(100), nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
     status = Column(String(50), default='uploading') 
-    
     analysis_data = Column(JSON, nullable=True)
     requirements_data = Column(JSON, nullable=True)
     design_data = Column(JSON, nullable=True)

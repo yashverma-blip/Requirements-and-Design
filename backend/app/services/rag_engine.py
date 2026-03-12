@@ -10,6 +10,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.prompts import ChatPromptTemplate
 from app.services.extractor import robust_extractor
 
+
 load_dotenv()
 
 class RAGEngine:
@@ -277,47 +278,35 @@ class RAGEngine:
 # ---------------------------------------------------------
     # DESIGN STUDIO: 1. GENERATE USER STORIES (OPTIMIZED)
     # ---------------------------------------------------------
-    def generate_user_stories(self):
-        print(f"[{self.project_id}] Generating User Stories directly from SOW...")
+    def generate_user_stories(self, service_line="Enterprise Software", sdlc_model="Agile"):
+        print(f"[{self.project_id}] Generating {service_line} User Stories...")
         vector_db = self.get_vector_db()
-        
-        # FIX 1: 'k' ko 5 kar diya taaki AI hang na ho
-        retriever = vector_db.as_retriever(search_kwargs={"k": 5, "filter": {"doc_type": "SOW"}})
-        
-        queries = [
-            "user roles permissions login access",
-            "dashboard reporting metrics analytics",
-            "workflow actions user journey tasks",
-            "admin settings configuration management"
-        ]
-        
-        # Chunks ko collect karna aur duplicates hatana
-        context_parts = []
-        for q in queries:
-            docs = retriever.invoke(q)
-            for d in docs:
-                if d.page_content not in context_parts:
-                    context_parts.append(d.page_content)
-        
-        # FIX 2: Context limit kar diya (Max 15 chunks) taaki 16K limit cross na ho
-        context_str = "\n\n".join(context_parts[:15])
+        retriever = vector_db.as_retriever(search_kwargs={"k": 20, "filter": {"doc_type": "SOW"}})
 
+        # Document Retrieval
+        search_query = f"{service_line} {sdlc_model} features requirements user roles functionalities"
+        docs = retriever.invoke(search_query)
+        context_str = "\n\n".join([d.page_content for d in docs])
+
+        # --- BULLETPROOF PROMPT ---
         prompt = ChatPromptTemplate.from_template("""
-        You are an Expert Agile Product Owner. Read the SOW Context and extract User Stories.
+        You are a highly technical Agile Product Owner managing a {service_line} implementation using the {sdlc_model} methodology. 
+        Read the SOW Context and extract highly detailed, platform-specific User Stories.
         
-        CRITICAL INSTRUCTIONS:
-        1. Generate exactly 8 to 10 different User Stories. (Do not exceed this to save processing time).
-        2. Assign a valid Agile complexity point (1, 2, 3, 5, 8).
-        3. STRICTLY output a JSON object containing a single key "user_stories" which holds the array of stories.
+        CRITICAL ENTERPRISE RULES:
+        1. Write detailed User Stories strictly tailored to the {service_line} architecture. Include technical nuances (e.g., if Salesforce, use terms like Custom Objects, LWC. If ServiceNow, use GlideRecords, Workflows).
+        2. DO NOT write basic generic stories. Be extremely specific to the selected platform.
+        3. Generate exactly 8 to 10 different User Stories.
+        4. STRICTLY output a valid JSON object containing a single key "user_stories". No extra text or markdown.
         
         EXPECTED EXACT JSON FORMAT:
         {{
             "user_stories": [
                 {{
                     "id": "US-101",
-                    "feature": "Authentication", 
-                    "title": "As a user, I want to securely login so that my data is protected.",
-                    "points": 3
+                    "feature": "Name of the feature", 
+                    "title": "As a [Role], I want to [Action] so that [Benefit]",
+                    "points": 5
                 }}
             ]
         }}
@@ -325,30 +314,34 @@ class RAGEngine:
         SOW Context:
         {context}
         """)
-        
+
         try:
-            print(f"[{self.project_id}] Sending to LLM... (This might take 30-45 seconds)")
+            # Simple, fail-safe invocation (just like generate_architecture)
             chain = prompt | self.llm
-            response_text = chain.invoke({"context": context_str}).content
+            response_text = chain.invoke({
+                "context": context_str,
+                "service_line": service_line,
+                "sdlc_model": sdlc_model
+            }).content
+            
+            # Clean and Parse JSON safely
             cleaned = response_text.replace("```json", "").replace("```", "").strip()
+            result = json.loads(cleaned)
             
-            import json
-            result_json = json.loads(cleaned)
-            
-            if isinstance(result_json, dict):
-                for key in ["user_stories", "stories", "data"]:
-                    if key in result_json and isinstance(result_json[key], list):
-                        return result_json[key]
-                if "title" in result_json:
-                    return [result_json]
-            elif isinstance(result_json, list):
-                return result_json
-                
-            return []
-            
+            if isinstance(result, dict) and "user_stories" in result:
+                return result["user_stories"]
+            return result 
+
         except Exception as e:
-            print(f"User Stories Generation Error: {e}")
-            return []
+            print(f"[{self.project_id}] User Stories Error: {e}")
+            return [
+                {
+                    "id": "ERR-500",
+                    "feature": "Generation Failed",
+                    "title": f"Error: AI failed to format JSON. Details: {str(e)[:100]}...",
+                    "points": 0
+                }
+            ]
     # ---------------------------------------------------------
     # DESIGN STUDIO: 3. GENERATE ARCHITECTURE
     # ---------------------------------------------------------

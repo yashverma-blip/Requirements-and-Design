@@ -429,14 +429,17 @@ def task_ingest_documents(project_id: str, rfp_path: str, sow_path: str):
     finally:
         db.close()
 
-# --- UPLOAD API (NOW PROTECTED WITH get_current_user) ---
+
 @app.post("/upload")
 async def upload_files(
     background_tasks: BackgroundTasks,
     project_name: str = Form(...),
+    service_line: str = Form(""), 
+    sdlc_model: str = Form(""),   
+    llm_model: str = Form(""),    
     rfp_file: UploadFile = File(...),
     sow_file: UploadFile = File(...),
-    current_user: User = Depends(get_current_user), # <-- SECURED
+    current_user: User = Depends(get_current_user), 
     db: Session = Depends(get_db)
 ):
     project_id = str(uuid.uuid4())
@@ -446,15 +449,19 @@ async def upload_files(
     rfp_path = os.path.join(upload_dir, f"{project_id}_rfp.pdf")
     sow_path = os.path.join(upload_dir, f"{project_id}_sow.pdf")
     
+    import shutil
     with open(rfp_path, "wb") as b: shutil.copyfileobj(rfp_file.file, b)
     with open(sow_path, "wb") as b: shutil.copyfileobj(sow_file.file, b)
     
-    # Project ko logged-in user se link kar rahe hain
+    # --- YAHAN NAYI FIELDS SAVE HOGI ---
     new_project = ComparisonProject(
         id=project_id, 
         project_name=project_name, 
         status="processing",
-        user_id=current_user.id # <-- SAVING USER ID
+        user_id=current_user.id,
+        service_line=service_line, 
+        sdlc_model=sdlc_model,     
+        llm_model=llm_model        
     )
     db.add(new_project)
     db.commit()
@@ -568,13 +575,22 @@ async def get_design_stories(project_id: str, db: Session = Depends(get_db)):
     if not project: return {"status": "error", "message": "Project not found"}
         
     design_data = project.design_data or {}
+    
     if "stories" not in design_data or not design_data["stories"]:
         engine = RAGEngine(project_id)
-        stories = engine.generate_user_stories() 
+        
+        # --- NAYA: Database se variables nikal kar function ko bhejein ---
+        service = project.service_line if project.service_line else "Enterprise Software"
+        sdlc = project.sdlc_model if project.sdlc_model else "Agile"
+        
+        # In variables ko pass karein
+        stories = engine.generate_user_stories(service_line=service, sdlc_model=sdlc) 
+        
         design_data["stories"] = stories
         project.design_data = design_data
         flag_modified(project, "design_data")
         db.commit()
+        
     return {"status": "success", "data": project.design_data["stories"]}
 
 # --- ARCHITECTURE API ---

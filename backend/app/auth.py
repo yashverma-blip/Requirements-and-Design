@@ -1,7 +1,9 @@
+
 import os
+import hashlib
+import bcrypt # Hum seedha bcrypt use karenge
 from datetime import datetime, timedelta
 from jose import jwt, JWTError
-from passlib.context import CryptContext
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
@@ -13,14 +15,22 @@ SECRET_KEY = "jade-orion-super-secret-key-change-me"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7 # 7 Days Token
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 
-def verify_password(plain_password, hashed_password):
-    return pwd_context.verify(plain_password, hashed_password)
+def verify_password(plain_password: str, hashed_password: str):
+    # 1. Plain password ko SHA-256 mein convert karein
+    sha256_hash = hashlib.sha256(plain_password.encode('utf-8')).hexdigest()
+    # 2. bcrypt.checkpw se verify karein (bcrypt ko bytes chahiye hote hain)
+    return bcrypt.checkpw(sha256_hash.encode('utf-8'), hashed_password.encode('utf-8'))
 
-def get_password_hash(password):
-    return pwd_context.hash(password)
+def get_password_hash(password: str):
+    # 1. Password ko SHA-256 se hash karein (limit cross na ho)
+    sha256_hash = hashlib.sha256(password.encode('utf-8')).hexdigest()
+    # 2. bcrypt se salt generate karke hash karein
+    salt = bcrypt.gensalt()
+    hashed_bytes = bcrypt.hashpw(sha256_hash.encode('utf-8'), salt)
+    # 3. String format mein return karein taaki DB mein save ho sake
+    return hashed_bytes.decode('utf-8')
 
 def create_access_token(data: dict):
     to_encode = data.copy()
@@ -44,7 +54,7 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     except JWTError:
         raise credentials_exception
         
-    user = db.query(User).filter(User.id == user_id).first()
+    user = db.query(User).filter(User.id == str(user_id)).first()
     if user is None:
         raise credentials_exception
     return user
