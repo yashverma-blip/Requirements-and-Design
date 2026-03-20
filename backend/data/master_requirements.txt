@@ -1,0 +1,436 @@
+#
+
+1. Enable Customer Self-
+Service Portal : Check All Prerequisites and Analysis on Org Setup
+
+2. Customer Self-Service Portal
+Template :
+
+o Build Community Template for Requirement
+o Complexity will be based on business requirement
+
+3. Global Header : Setup Community Header
+
+4. Theme & Styling :
+o Apply theme and styling as per inputs from XYZ Team using
+existing Salesforce community styles
+o Use of standard customer community template
+
+5. Org-Wide Community
+Setting :
+o Setup all Security Access for All Objects
+o User Role/Access Control
+o Setup visibility based on customer, order type, and user role
+
+6. Security & Logging :
+o Setup Login Page
+o Complexity will be based on Logic Page Process and UI
+o Secure visibility & user access logging
+
+7.Customer Onboarding :
+o Setup Customer onboarding flow: Profile creation, role assignment, access setup
+o Complexity based on Onboarding Process Requirement
+o User registration approval
+o Automated role mapping
+
+8.Password Management : 
+o Build/Setup Change and Forgot Password Page
+
+9.Navigation Menu :
+o Setup Navigation Menu for Business Process
+o Optimize navigation & menus for Business Process
+
+10.Setup Home Page : 
+o Home Page Setup including Header,Topics and Logo
+
+11.FAQ / Knowledge Access : 
+o Enable FAQ browsing/search (could include bot or simple keyword search)
+o Static FAQ content (order policies, technical specs, return policy)
+o FAQs grouped by types (Orders, Billing, Returns, etc.)
+o FAQ can be made configurable so that Admins can add/remove/update the FAQ data
+
+12.Oracle Integration (Middleware -Boomi) : 
+o Integrate Order, Order Line, and Invoice data from Oracle to Salesforce using Boomi (read-only)
+o Configure read-only Lightning pages for displaying order details, invoices
+o View backlog orders (PO/SO/Item/Qty/Status)
+o Scheduled Ship Date, Hold Details, Lead Time, Invoice info
+o Report download functionality
+
+
+#
+
+Power Platform Administration and DevOps:
+
+● Environment management
+● Solution/App promotion
+● Regular Health check
+● Setup governance policy
+
+Power Platform ADM and Production App Support:
+
+● Application development and Maintenance of Power Platform along with application support.
+● Power App, Power Automate (Cloud flow, Desktop flow) development
+● Light weight Power BI development
+
+Data Analytics Support:
+
+● Design ,Implementation and Support Azure Data Lake and warehouse environment and maintenance of the DWH on daily basis
+● Design ,Implementation and Support for POWER BI data model and resolve issues on data availability , Access and Incorrect data etc.
+source system.
+● Create Technical Architecture and Design document.
+● Deploy codebase in production.
+● Perform all Production issues like monitoring the Data warehouse jobs in the off-peak hours to potentially resolve or escalate the issue as mentioned below within the SLA timeframe, work on break fix, Production issues major and minor enhancements as part of the support tasks.
+● Optimize dashboards with focus on usability, performance, flexibility and standardization.
+
+Azure APIM Detailed Scope
+
+● Implement the backend logic and functionality for APIs. This may involve developing code using Logic apps, Function apps, configuring serverless functions, or integrating with existing services. Consider security, performance, scalability, and maintainability during implementation.
+● Design the structure and behavior of REST APIs, including defining endpoints, data models, request/response formats.
+● Managing and maintaining the API gateway and associated services.
+● Set up monitoring and alerting for Azure APIM to detect and respond to issues.
+● Monitor key metrics such as request rates, response times, error rates, and capacity utilization to ensure optimal performance.
+● Analyze and optimize the performance of APIs and the APIM gateway. This includes monitoring latency, throughput, and error rates, identifying bottlenecks, tuning caching, and throttling policies, and optimizing backend connections.
+● Security of APIs and the APIM gateway. This involves managing access control, authentication, and authorization mechanisms. review security configurations, apply security updates.
+● Monitor resource utilization, predict growth, and plan for scaling requirements.
+● Implement backup and disaster recovery strategies for APIM configurations, policies, and metadata. Restoration process to ensure data integrity and business continuity.
+
+Power Platform Scope
+
+● Support and development in Power Platform, SharePoint in both developer and administrator roles for:
+● Day to day administration
+● User management
+● License management
+● Solution deployments
+● Connection managements
+● Backups and restores.
+● Specific to D365 environment and Workday integrations:
+● Power App (Model and Canvas) - create, maintain, support.
+● Power Automate (flows) – create, maintain, support.
+● JavaScript for D365 development, updates, and additions
+● Plugins
+
+Databricks Scope
+
+● Design, develop, and maintain data processing workflows using Azure Databricks.
+● Implement scalable and efficient data pipelines to support business analytics and reporting.
+● Collaborate with data scientists and analysts to deploy machine learning models on Azure Databricks.
+● Optimize and troubleshoot performance issues within Databricks environments.
+● Work closely with cross-functional teams to understand business requirements and translate them
+● into technical solutions.
+● Develop custom Python scripts and applications to enhance data processing capabilities.
+● Utilize Azure services such as Azure Data Lake Storage, Azure SQL Database, and Azure Key Vault in
+● conjunction with Databricks.
+● Implement best practices for code versioning, testing, and documentation within the Databricks environment.
+● Ensure data security and compliance with relevant regulations in Databricks-based solutions.
+
+D365 CE Support Scope
+
+● CRM development
+● Basic technical support across deployments
+o Jscript updates/additions
+o Plugins
+● Power Automate Flows
+
+2025-2028_XYZ_Global_Managed_Services_Contract_for_offshore_Salesforce_Development
+
+Support Processes:
+
+● L1/L2 Support.
+● Root Cause Analysis (Problem Management).
+● Corrective / Preventive Maintenance.
+● Measure and report operations – SLAs / KPIs.
+● Coordination with internal / external stakeholders for resolution of production issues.
+● Engage on KT (Knowledge Transition) from project teams in order to support new projects &
+enhancement.
+● Resolve administrative tickets encompassing:
+● User Accounts & Access management.
+● Profiles/permission set creation/update.
+● Release management/deployments.
+
+Provide support for “tasks”:
+
+● Salesforce application
+● Collaborate with PowerSchool stakeholders for E2E processing.
+● Provide support for Period End / Quarter End / Year End activities.
+● Engage with users to provide training, as appropriate.
+● Monitoring systems for alerts and initiate appropriate corrective steps.
+● Monthly release deployments.
+● Audit/Compliance
+
+Development & Enhancements Support (L3) :
+
+● Salesforce/CPQ Development
+● Deliver prioritized enhancement requests.
+● Identify potential area(s) of improvements which deliver efficiencies.
+● Enhancement capacity and schedule mutually agreed with PowerSchool team as per capacity defined
+in section 8.
+● Design user roles and provide admin support for user role assignments.
+
+Collaboration & Availability:
+
+● XYZ Global will ensure team availability for essential business discussions and collaborative meetings
+with US stakeholders, including availability up to 12 PM PST as required.
+● XYZ Global commits to supporting critical business milestones (e.g., go-lives, major releases).
+Occasional pre-planned weekend work will be managed by XYZ Global as part of our service delivery,
+adhering to the agreed-upon limit (less than 10% of weekends during the engagement).
+
+Application Development SLA’s : 
+
+Design : Triage within 4 hours, completion within 48 hours (excluding complex items)
+
+Release Readiness : Regression suite readiness per release, validation of critical pushes
+
+Bug Fixes : 
+Sprint Velocity - Jointly Agreed, Test Coverage - 100%, Regression Coverage - 85%,
+Defect Density to UAT < 5%, Defect Density to Production < 3%, Milestone based
+project delivery
+
+Deliverables : 
+
+1. Operational Support & Maintenance:
+● Execute L1/L2 support for assigned tickets (user access, profiles, deployments, break-fixes)
+and period/quarter/year-end activities, adhering strictly to defined Application
+Management SLAs.
+● Perform proactive system monitoring, Root Cause Analysis (RCA), corrective/preventive
+maintenance, and audit/compliance tasks.
+● Coordinate with stakeholders for issue resolution and support Knowledge Transition (KT)
+for new projects.
+2. Development & Enhancements (L3):
+
+● Utilize remaining capacity for Salesforce/CPQ development, enhancements, and efficiency
+initiatives.
+● Deliver work via Scrum methodology: Prioritized user stories planned in sprints, with
+progress measured by completed story points.
+● Scope and schedule mutually agreed with PowerSchool based on available capacity.
+
+3. Governance & Reporting:
+
+● Track, measure, and report operational performance against SLAs/KPIs.
+● Provide monthly release deployment support and audit/compliance documentation.
+
+4. Collaboration & Availability:
+
+● Ensure resource availability for US stakeholder collaboration (up to 12 PM PST).
+● Support critical milestones with pre-planned weekend work (<10% of weekends).
+
+5. Managed Delivery Execution:
+
+● XYZ Global owns weekly scheduling, prioritization, and execution of all tasks (support
+tickets, enhancements, projects) within agreed scope/SLAs, aligning with PowerSchool
+Priorities.
+
+21576.0 - Purchase - Goods_Services_Draft__2025-04-29.docx
+
+Project planning activities in conjunction with XYZ PMO team members and project team members, to include:
+
+ Driving the development overall plan and schedule
+ Facilitating activity planning and work-breakdown structure process
+Creation of project plan including timeline with project team
+Facilitate collection of and track progress of project risk, issues, actions and decisions using XYZl systems and templates
+Monitor, control and report project progress through defined and adhoc meetings, using XYZl templates and reporting structure.
+Track and report on tasks assigned to the business readiness group for each project
+Communicate to stakeholders as defined in the project communication plan.
+Understanding and enforcing adherence of project to XYZl PM process.
+Facilitating XYZl change management process for deviations from scope.
+Project closure including final reporting.
+Meet with and support global XYZl teams as necessary
+Organizational change management (OCM) or Business Readiness activities, beyond monitoring project tasks for these categories of work
+Project strategy planning and scope
+Performance and time management of XYZl team member
+
+#
+
+Project planning activities in conjunction with XYZl PMO team members and project team members, to include:
+ Driving the development overall plan and schedule
+ Facilitating activity planning and work-breakdown structure process
+ Creation of project plan including timeline with project team
+ Facilitate collection of and track progress of project risk, issues, actions and decisions using XYZl systems and templates
+
+Monitor, control and report project progress through defined and adhoc meetings, using XYZl templates and reporting structure.
+Track and report on tasks assigned to the business readiness group for each project
+Communicate to stakeholders as defined in the project communication plan.
+Understanding and enforcing adherence of project to XYZl PM process.
+Facilitating XYZl change management process for deviations from scope
+
+#
+
+Project planning activities in conjunction with XYZl PMO team members and project team members, to include:
+
+o Driving the development overall plan and schedule
+o Facilitating activity planning and work-breakdown structure process
+o Creation of project plan including timeline with project team
+o Facilitate collection of and track progress of project risk, issues, actions and decisions using XYZl systems and templates
+Monitor, control and report project progress through defined and adhoc meetings, using XYZl templates and reporting structure.
+Track and report on tasks assigned to the business readiness group for each project
+Communicate to stakeholders as defined in the project communication plan.
+Understanding and enforcing adherence of project to XYZl PM process
+Facilitating XYZl change management process for deviations from scope.
+Project closure including final reporting.
+Meet with and support global XYZl teams as necessary
+
+#
+
+• Project planning activities in conjunction with XYZl PMO team members and project team members for Minerva RMA Automation implementation project. to include:
+o Facilitating activity planning and work-breakdown structure process
+o Creation of project plan including timeline with project team
+o Facilitate collection of and track progress of project risk, issues, actions and decisions using XYZl systems and templates
+• Monitor, control and report project progress through defined and adhoc meetings, using XYZl templates and reporting structure.
+• Communicate to stakeholders as defined in the project communication plan.
+• Understanding and enforcing adherence of project to XYZl PM process.
+• Facilitating XYZl change management process for deviations from scope.
+• Project closure including final reporting
+
+
+#
+
+Project planning activities in conjunction with XYZl PMO team members and project team members for AWS implementation project. to include:
+Facilitating activity planning and work-breakdown structure process
+Creation of project plan including timeline with project team
+Facilitate collection of and track progress of project risk, issues, actions and decisions using XYZl systems and templates
+Monitor, control and report project progress through defined and adhoc meetings, using XYZl templates and reporting structure.
+Communicate to stakeholders as defined in the project communication plan.
+Understanding and enforcing adherence of project to XYZl PM process.
+Facilitating XYZl change management process for deviations from scope.
+Project closure including final reporting
+
+
+#
+
+•
+Facilitating activity planning and work-breakdown structure process
+
+Creation of project plan including timeline with project team
+
+Facilitate collection of and track progress of project risk, issues, actions and decisions using XYZl systems and templates
+
+Monitor, control and report project progress through defined and adhoc meetings, using XYZl templates and reporting structure.
+
+Communicate to stakeholders as defined in the project communication plan.
+
+Understanding and enforcing adherence of project to XYZl PM process.
+
+Facilitating XYZl change management process for deviations from scope.
+
+Project closure including final reporting
+
+#
+
+Project planning activities in conjunction with XYZl PMO team members and project team members for Nwetwork implementation project. to include:
+
+o Facilitating activity planning and work-breakdown structure process
+o Creation of project plan including timeline with project team
+o Facilitate collection of and track progress of project risk, issues, actions and decisions using XYZl systems and templates
+Monitor, control and report project progress through defined and adhoc meetings, using XYZl templates and reporting structure.
+Communicate to stakeholders as defined in the project communication plan.
+Understanding and enforcing adherence of project to XYZl PM process. Docusign Envelope ID: 70AA7433-67B3-4583-ADBE-C6F1AFF35D7D
+
+#
+
+Service Provider’s consultant will lead identified concurrent projects for XYZl according to the defined XYZl Project Management Process. All project activities are internal to XYZl and will be overseen by a XYZl program manager, to include:
+
+• Project planning activities in conjunction with XYZl PMO team members and project team members, to include:
+o Driving the development overall plan and schedule
+o Facilitating activity planning and work-breakdown structure process
+o Creation of project plan including timeline with project team
+o Facilitate collection of and track progress of project risk, issues, actions and decisions using XYZl systems and templates
+• Monitor, control and report project progress through defined and adhoc meetings, using XYZl templates and reporting structure.
+• Track and report on tasks assigned to the business readiness group for each project
+• Communicate to stakeholders as defined in the project communication plan.
+• Understanding and enforcing adherence of project to XYZl PM process.
+• Facilitating XYZl change management process for deviations from scope
+• Project closure including final reporting.
+• Meet with and support global XYZl teams as necessary
+#
+
+
+Service Provider’s consultant will lead identified concurrent projects for XYZl according to the defined XYZl Project Management Process. All project activities are internal to XYZl and will be overseen by a XYZl program manager, to include:
+
+• Project planning activities in conjunction with XYZl PMO team members and project team members, to include:
+o Driving the development overall plan and schedule
+o Facilitating activity planning and work-breakdown structure process
+o Creation of project plan including timeline with project team
+o Facilitate collection of and track progress of project risk, issues, actions and decisions using XYZl systems and templates
+• Monitor, control and report project progress through defined and adhoc meetings, using XYZl templates and reporting structure.
+• Track and report on tasks assigned to the business readiness group for each project
+• Communicate to stakeholders as defined in the project communication plan.
+• Understanding and enforcing adherence of project to XYZl PM process.
+• Facilitating XYZl change management process for deviations from scope.
+• Project closure including final reporting.
+• Meet with and support global XYZl teams as necessary
+
+#
+
+Service Provider shall provide staff augmentation resources to XYZl support with project management for Project Angel. This project is to develop infrastructure and setup for migration and post-migration process. Service Provider’s consultant will lead identified concurrent projects for XYZl according to the defined XYZl Project Management Process. All project activities are internal to XYZl and will be overseen by a XYZl program manager, to include:
+•
+Project planning activities in conjunction with XYZl PMO team members and project team members, to include:
+o
+Driving the development overall plan and schedule
+o
+Facilitating activity planning and work-breakdown structure process
+o
+Creation of project plan including timeline with project team
+o
+Facilitate collection of and track progress of project risk, issues, actions and decisions using XYZl systems and templates
+•
+Monitor, control and report project progress through defined and adhoc meetings, using XYZl templates and reporting structure.
+•
+Track and report on tasks assigned to the business readiness group for each project
+•
+Communicate to stakeholders as defined in the project communication plan.
+•
+Understanding and enforcing adherence of project to XYZl PM process.
+•
+Facilitating XYZl change management process for deviations from scope.
+•
+Project closure including final reporting.
+•
+Meet with and support global XYZl teams as necessary 
+
+#
+
+Design and Development of Data Analytics (snowflake and Power BI) for Finance – GM Automation (OCOGS) Project Phase 1
+Data Engineering for the OCOGS cost types
+Develop program to Allocate OCOGS at the part level in BI
+Develop Power BI Data Mode land Report to have following columns –
+o OCOGS/unit
+o OCOGS extended cost
+o GM/unit
+o GM extended cost
+o No details of OCOGS in e-Staff Report or TC (just the total)
+Develop OCOGS details report in separate dashboard/report
+Create Gross Margin report in eStaff dashboard.
+Design Data Security to allow only Finance and selected few users access based on Finance approval
+Following Revenue/Fcst Scenarios are considered –
+o QOP/CFR/SPR and AOP snaps
+GM will not available in the daily RCF’s 
+
+#
+
+Service Provider’s consultant will lead identified concurrent projects for XYZl according to the defined XYZl Project Management Process. All project activities are internal to XYZl and will be overseen by a XYZl program manager, to include:
+Project planning activities in conjunction with XYZl PMO team members and project team members, to include:
+o Driving the development overall plan and schedule
+o Facilitating activity planning and work-breakdown structure process
+o Creation of project plan including timeline with project team
+o Facilitate collection of and track progress of project risk, issues, actions and decisions using XYZl systems and templates
+Monitor, control and report project progress through defined and adhoc meetings, using XYZl templates and reporting structure.
+Track and report on tasks assigned to the business readiness group for each project
+Communicate to stakeholders as defined in the project communication plan.
+Understanding and enforcing adherence of project to XYZl PM process.
+Facilitating XYZl change management process for deviations from scope. 
+
+#
+
+Oracle Cloud Fusion : General Ledger, Payables, Receivables, RMCS, Order Management, Fixed Assets, Cash Management, Inter Company, Tax (Fusion Tax & Vertex)
+
+Technical / Administration : Integrations – Coupa, Concur, EPM, Workday, Oanda
+Fusion reports, OTBI, FRS, Smart View User Access Management
+Oracle PaaS – RMCS Preprocessor, Project segment data
+synchronization Oracle Integration Cloud
+
+Enablers Apps : Coupa, Workday Learning, Docusign, Concur, Navan
+
+Salesforce : FinancialForce PSA, Service Cloud & Community, Platform Generic, Sales Cloud,
+CPQ, CPQ – Product Master, Coveo, Product Master, Marketplace, B2B
+Commerce, Partner Portal, Revenue Cloud Advanced
+
+Data & Analytics : Snowflake, Informatica and Workato.

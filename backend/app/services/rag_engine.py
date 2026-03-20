@@ -9,56 +9,67 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.prompts import ChatPromptTemplate
 from app.services.extractor import robust_extractor
-
+from app.services.prompts import (
+    WATERFALL_REQ_PROMPT, AGILE_REQ_PROMPT, VMODEL_REQ_PROMPT,
+    WATERFALL_EXECUTION_PROMPT, AGILE_EXECUTION_PROMPT, VMODEL_EXECUTION_PROMPT, SERVICE_LINE_RULES,
+)
 
 load_dotenv()
 
 class RAGEngine:
-    def __init__(self, project_id: str):
+    def __init__(self, project_id: str, llm_model: str = None):
         self.project_id = project_id
         self.persist_directory = f"./data/chroma_db/{project_id}"
         
         # LLM Setup
         base_url = os.getenv("LLAMA_BASE_URL")
-        if base_url and base_url.endswith("/api"): base_url = base_url[:-4]
+        if base_url and base_url.endswith("/api"): 
+            base_url = base_url[:-4]
+        
+        # Use the passed model or fallback to env variable
+        selected_model = llm_model if llm_model else os.getenv("LLAMA_MODEL", "deepseek-coder:6.7b")
+        
+        print(f"[{self.project_id}] Initializing RAGEngine with model: {selected_model}")
         
         self.llm = ChatOllama(
             base_url=base_url,
-            model=os.getenv("LLAMA_MODEL", "deepseek-coder:6.7b"),
+            model=selected_model,
             temperature=0.1,
             num_ctx=16384,
             format="json"
         )
         
         self.embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
-        self.text_splitter = RecursiveCharacterTextSplitter(chunk_size=2000, chunk_overlap=200)
+        self.text_splitter = RecursiveCharacterTextSplitter(chunk_size=2500, chunk_overlap=500)
         self.extractor = robust_extractor()
 
-    # ... (ingest_documents aur get_vector_db same rahenge, unhe copy-paste karne ki zarurat nahi agar same hain) ...
     def ingest_documents(self, rfp_path: str, sow_path: str):
-        # (Ye function bilkul same rahega jaisa pichli baar tha)
         print(f"[{self.project_id}] 1. Reading Full Files...")
         rfp_docs = self.extractor.extract_documents(rfp_path)
         sow_docs = self.extractor.extract_documents(sow_path)
-        if not rfp_docs or not sow_docs: return False
+        
+        if not rfp_docs or not sow_docs: 
+            return False
+            
         rfp_docs[0].metadata["doc_type"] = "RFP"
         sow_docs[0].metadata["doc_type"] = "SOW"
+        
         print(f"[{self.project_id}] 2. Intelligent Chunking...")
         all_chunks = self.text_splitter.split_documents(rfp_docs + sow_docs)
+        
         if os.path.exists(self.persist_directory):
             try: shutil.rmtree(self.persist_directory)
             except: pass
+            
         Chroma.from_documents(documents=all_chunks, embedding=self.embeddings, persist_directory=self.persist_directory)
         return True
 
     def get_vector_db(self):
-        if not os.path.exists(self.persist_directory): raise ValueError("Index missing")
+        if not os.path.exists(self.persist_directory): 
+            raise ValueError("Index missing")
         return Chroma(persist_directory=self.persist_directory, embedding_function=self.embeddings)
 
     def generate_analysis_tab_data(self):
-        """
-        Retrieves specific chunks for Financials, Risks, and Scope separately.
-        """
         vector_db = self.get_vector_db()
         retriever = vector_db.as_retriever(search_kwargs={"k": 7}) 
 
@@ -72,7 +83,6 @@ class RAGEngine:
         context_str += "\n\n--- RISK DATA ---\n" + "\n".join([d.page_content for d in risk_docs])
         context_str += "\n\n--- SCOPE DATA ---\n" + "\n".join([d.page_content for d in scope_docs])
 
-        # --- STRICT PROMPT ---
         prompt = ChatPromptTemplate.from_template("""
         You are a STRICT JSON Extraction Engine. Analyze the provided context.
         
@@ -102,11 +112,8 @@ class RAGEngine:
             response_text = chain.invoke({"context": context_str}).content
             clean_json = response_text.replace("```json", "").replace("```", "").strip()
             
-            # LLM ka raw data
             llm_result = json.loads(clean_json)
             
-            # --- FORCE SCHEMA LAYER (The Fix) ---
-            # LLM chahe kuch bhi bheje, hum frontend ko yahi fixed format bhejenge
             final_data = {
                 "executive_summary": llm_result.get("executive_summary", "Summary not available."),
                 "match_score": llm_result.get("match_score", 0),
@@ -118,97 +125,102 @@ class RAGEngine:
                 "risks": []
             }
             
-            # 1. Map Financials Safely
             if "financials" in llm_result and isinstance(llm_result["financials"], dict):
                 f_data = llm_result["financials"]
-                
-                # Agar usne expected keys bheji hain
                 final_data["financials"]["implementation_cost"] = str(f_data.get("implementation_cost", "Not found"))
                 final_data["financials"]["recurring_cost"] = str(f_data.get("recurring_cost", "Not found"))
                 final_data["financials"]["payment_terms"] = str(f_data.get("payment_terms", "Not found"))
                 
-                # Agar usne galti se 'recurring_costs' array bhej diya (Jaise aapke error me hua tha)
                 if final_data["financials"]["recurring_cost"] == "Not found" and "recurring_costs" in f_data:
                     final_data["financials"]["recurring_cost"] = "See detailed report (Array format detected)"
 
-            # 2. Map Risks Safely (Ensure it's a List of Strings)
             raw_risks = llm_result.get("risks", [])
             if isinstance(raw_risks, list):
                 for r in raw_risks:
                     if isinstance(r, str):
                         final_data["risks"].append(r)
                     elif isinstance(r, dict):
-                        # Agar object bhej diya to string me convert kar do
                         final_data["risks"].append(str(r.get("risk", r.get("description", "Unknown Risk"))))
             
             return final_data
             
         except Exception as e:
             return {"error": str(e)}
-        
 
-    # --- UPDATED FUNCTION FOR NFR ---
-    def generate_requirements_tab_data(self):
+    def generate_requirements_tab_data(self, sdlc_model: str = "Agile", service_line: str = "Generic"):
         vector_db = self.get_vector_db()
-        retriever = vector_db.as_retriever(search_kwargs={"k": 25, "filter": {"doc_type": "SOW"}})
-
-        print(f"[{self.project_id}] Retrieving chunks for Functional & Non-Functional Req...")
-
-        queries = [
-            "authentication authorization login user access",
-            "client hub customer profile CRM",
-            "team hub employee management tracking",
-            "operations workflow tracking documents",
-            "admin console settings configuration management",
-            "security compliance performance hosting scalability"
-        ]
-
-        context_parts = [d.page_content for q in queries for d in retriever.invoke(q)]
-        context_str = "\n\n".join(set(context_parts)) # Remove duplicates
-
-        # --- STRICT PROMPT FOR 5 SPECIFIC SECTIONS ---
-        prompt = ChatPromptTemplate.from_template("""
-        You are an expert Business Analyst. Extract BOTH Functional and Non-Functional requirements from the SOW context.
+        retriever = vector_db.as_retriever(search_kwargs={"k": 20, "filter": {"doc_type": "SOW"}})
         
-        CRITICAL RULES:
-        1. For "functional", you MUST use EXACTLY these 5 categories (do not change the names):
-           - "Authentication and Authorization"
-           - "Client Hub"
-           - "Team Hub"
-           - "Operations"
-           - "Admin Console"
-        2. You MUST generate AT LEAST 4 to 5 requirements for EACH of the 5 functional categories. If the SOW lacks explicit details, infer standard industry requirements based on the context.
+        guidelines_path = "./data/master_requirements.txt"
+        dynamic_queries = []
+        master_guidelines_str = "No master guidelines provided."
         
-        **OUTPUT FORMAT (Strict JSON):**
-        {{
-          "functional": {{
-              "Authentication and Authorization": [ {{ "id": "F-101", "title": "...", "description": "..." }}, ... (min 4 items) ],
-              "Client Hub": [ ... (min 4 items) ],
-              "Team Hub": [ ... (min 4 items) ],
-              "Operations": [ ... (min 4 items) ],
-              "Admin Console": [ ... (min 4 items) ]
-          }},
-          "non_functional": [
-              {{ "id": "NFR-01", "category": "Security", "title": "...", "description": "..." }}
-          ]
-        }}
+        import os
+        if os.path.exists(guidelines_path):
+            with open(guidelines_path, "r", encoding="utf-8") as f:
+                master_guidelines_str = f.read()
+                blocks = master_guidelines_str.split('#')
+                for block in blocks:
+                    clean_block = block.strip()
+                    if len(clean_block) > 20:
+                        dynamic_queries.append(clean_block[:500])
+        
+        dynamic_queries.append("Configuration Scope Object Functional Area Key Activities Deliverables Out of Scope Assumptions Constraints Dependencies")
+        
+        if not dynamic_queries:
+            dynamic_queries = [
+                "project scope features requirements deliverables", 
+                "setup configuration integration middleware database", 
+                "security roles access permissions logging"
+            ]
+            
+        print(f"[{self.project_id}] Loaded {len(dynamic_queries)} dynamic query blocks from master file.")
 
-        **SOW Context:**
-        {context}
-        """)
+        context_parts = []
+        for q in dynamic_queries:
+            docs = retriever.invoke(q)
+            context_parts.extend([d.page_content for d in docs])
+            
+        context_str = "\n\n".join(set(context_parts))
 
-        print(f"[{self.project_id}] Sending Prompt to LLM...")
+        model_name = (sdlc_model or "").lower()
+        if "agile" in model_name: prompt = AGILE_REQ_PROMPT
+        elif "v-model" in model_name or "v model" in model_name: prompt = VMODEL_REQ_PROMPT
+        else: prompt = WATERFALL_REQ_PROMPT
+
+        sl_rules_text = SERVICE_LINE_RULES.get(service_line, SERVICE_LINE_RULES["Generic"])
+
+        print(f"\n{'='*60}")
+        print(f"🧠 SENDING TO LLM: [REQUIREMENTS GENERATION]")
+        print(f"Model: {self.llm.model} | Service Line: {service_line}")
+        print(f"Dynamic Queries Used: {len(dynamic_queries)}")
+        print(f"SOW Context Retrieved: {len(context_str)} characters")
+        print(f"{'='*60}\n")
+
+        with open("debug_context.txt", "w", encoding="utf-8") as f:
+            f.write("=== EXACT CONTEXT SENT TO LLM ===\n\n")
+            f.write(context_str)
+
         try:
             chain = prompt | self.llm
-            response_text = chain.invoke({"context": context_str}).content
-            cleaned = response_text.replace("```json", "").replace("```", "").strip()
-            result_json = json.loads(cleaned)
-            return result_json
+            response_text = chain.invoke({
+                "context": context_str, 
+                "master_guidelines": master_guidelines_str,
+                "service_line_rules": sl_rules_text
+            }).content
+            
+            print(f"\n{'='*60}")
+            print(f"🤖 RAW LLM RESPONSE (REQUIREMENTS):")
+            print(response_text)
+            print(f"{'='*60}\n")
+            
+            clean_json = response_text.replace("```json", "").replace("```", "").strip()
+            return json.loads(clean_json)
+            
         except Exception as e:
-            print(f"Requirements Generation Error: {e}")
+            print(f"[{self.project_id}] Error generating requirements: {e}")
             raise e
-
-    # --- NEW FUNCTION: REFINE SPECIFIC CATEGORY ---
+        
     def refine_functional_category(self, category_name: str, user_prompt: str, existing_reqs: list, attached_text: str = ""):
         print(f"[{self.project_id}] Refining category: {category_name} | Prompt: {user_prompt[:30]}...")
         vector_db = self.get_vector_db()
@@ -223,7 +235,6 @@ class RAGEngine:
 
         existing_reqs_str = json.dumps(existing_reqs, indent=2)
 
-        # --- STRICTER PROMPT ---
         prompt = ChatPromptTemplate.from_template("""
         You are an AI Business Analyst. You are given a specific category of requirements: '{category_name}'.
         
@@ -262,12 +273,11 @@ class RAGEngine:
             cleaned = response_text.replace("```json", "").replace("```", "").strip()
             result_json = json.loads(cleaned)
             
-            # Fallback Check: Agar LLM ne galti se Dictionary return ki hai (jaise { "Operations": [...] }), toh list nikal lo
             if isinstance(result_json, dict):
                 for key, val in result_json.items():
                     if isinstance(val, list):
                         return val
-                return existing_reqs # Default
+                return existing_reqs 
                 
             return result_json
             
@@ -275,82 +285,64 @@ class RAGEngine:
             print(f"Refinement Error: {e}")
             raise e
         
-# ---------------------------------------------------------
-    # DESIGN STUDIO: 1. GENERATE USER STORIES (OPTIMIZED)
-    # ---------------------------------------------------------
-    def generate_user_stories(self, service_line="Enterprise Software", sdlc_model="Agile"):
-        print(f"[{self.project_id}] Generating {service_line} User Stories...")
-        vector_db = self.get_vector_db()
-        retriever = vector_db.as_retriever(search_kwargs={"k": 20, "filter": {"doc_type": "SOW"}})
+    def generate_execution_plan(self, service_line="Enterprise Software", sdlc_model="Agile", requirements_json=None):
+        if requirements_json and ("functional" in requirements_json or "epics" in requirements_json):
+            print(f"[{self.project_id}] ⚡ Using curated Requirements JSON for Design Studio context!")
+            context_str = json.dumps(requirements_json, indent=2)
+        else:
+            print(f"[{self.project_id}] ⚠️ No requirements JSON found. Falling back to Vector DB...")
+            vector_db = self.get_vector_db()
+            retriever = vector_db.as_retriever(search_kwargs={"k": 20, "filter": {"doc_type": "SOW"}})
+            docs = retriever.invoke(f"{service_line} {sdlc_model} implementation execution plan phases sprints testing")
+            context_str = "\n\n".join([d.page_content for d in docs])
 
-        # Document Retrieval
-        search_query = f"{service_line} {sdlc_model} features requirements user roles functionalities"
-        docs = retriever.invoke(search_query)
-        context_str = "\n\n".join([d.page_content for d in docs])
+        # Normalize the SDLC string for our prompt routing
+        model_name = (sdlc_model or "").lower()
+        if "agile" in model_name: 
+            prompt = AGILE_EXECUTION_PROMPT
+        elif "v-model" in model_name or "v model" in model_name: 
+            prompt = VMODEL_EXECUTION_PROMPT
+        else: 
+            prompt = WATERFALL_EXECUTION_PROMPT
 
-        # --- BULLETPROOF PROMPT ---
-        prompt = ChatPromptTemplate.from_template("""
-        You are a highly technical Agile Product Owner managing a {service_line} implementation using the {sdlc_model} methodology. 
-        Read the SOW Context and extract highly detailed, platform-specific User Stories.
-        
-        CRITICAL ENTERPRISE RULES:
-        1. Write detailed User Stories strictly tailored to the {service_line} architecture. Include technical nuances (e.g., if Salesforce, use terms like Custom Objects, LWC. If ServiceNow, use GlideRecords, Workflows).
-        2. DO NOT write basic generic stories. Be extremely specific to the selected platform.
-        3. Generate exactly 8 to 10 different User Stories.
-        4. STRICTLY output a valid JSON object containing a single key "user_stories". No extra text or markdown.
-        
-        EXPECTED EXACT JSON FORMAT:
-        {{
-            "user_stories": [
-                {{
-                    "id": "US-101",
-                    "feature": "Name of the feature", 
-                    "title": "As a [Role], I want to [Action] so that [Benefit]",
-                    "points": 5
-                }}
-            ]
-        }}
-        
-        SOW Context:
-        {context}
-        """)
+        # --- THE FIX: Dictionary lookup removed! ---
+
+        print(f"\n{'='*60}")
+        print(f"🧠 SENDING TO LLM: [EXECUTION PLAN GENERATION / DESIGN STUDIO]")
+        print(f"Model: {self.llm.model}")
+        print(f"Service Line: {service_line} | SDLC: {sdlc_model}")
+        print(f"Context Sent: {len(context_str)} characters (JSON Mode: {bool(requirements_json)})")
+        print(f"{'='*60}\n")
 
         try:
-            # Simple, fail-safe invocation (just like generate_architecture)
             chain = prompt | self.llm
+            
+            # Pass an empty string just in case the {design_service_line_rules} bracket 
+            # is still lingering in your prompt templates!
             response_text = chain.invoke({
-                "context": context_str,
+                "context": context_str, 
                 "service_line": service_line,
-                "sdlc_model": sdlc_model
+                "design_service_line_rules": "" 
             }).content
-            
-            # Clean and Parse JSON safely
-            cleaned = response_text.replace("```json", "").replace("```", "").strip()
-            result = json.loads(cleaned)
-            
-            if isinstance(result, dict) and "user_stories" in result:
-                return result["user_stories"]
-            return result 
 
+            print(f"\n{'='*60}")
+            print(f"🤖 RAW LLM RESPONSE (DESIGN STUDIO):")
+            print(response_text) 
+            print(f"{'='*60}\n")
+            
+            with open("debug_design_studio.json", "w", encoding="utf-8") as f:
+                f.write(response_text)
+            print("💾 Saved full Design Studio response to debug_design_studio.json!")
+
+            return json.loads(response_text.replace("```json", "").replace("```", "").strip())
         except Exception as e:
-            print(f"[{self.project_id}] User Stories Error: {e}")
-            return [
-                {
-                    "id": "ERR-500",
-                    "feature": "Generation Failed",
-                    "title": f"Error: AI failed to format JSON. Details: {str(e)[:100]}...",
-                    "points": 0
-                }
-            ]
-    # ---------------------------------------------------------
-    # DESIGN STUDIO: 3. GENERATE ARCHITECTURE
-    # ---------------------------------------------------------
+            return {"type": "error", "message": str(e)}
+
     def generate_architecture(self):
         print(f"[{self.project_id}] Generating Architecture...")
         vector_db = self.get_vector_db()
         retriever = vector_db.as_retriever(search_kwargs={"k": 10, "filter": {"doc_type": "SOW"}})
         
-        # Tech stack, APIs aur infrastructure dhoondho
         docs = retriever.invoke("technology stack infrastructure cloud database API integrations security hosting")
         context_str = "\n\n".join([d.page_content for d in docs])
 
@@ -378,4 +370,4 @@ class RAGEngine:
             return json.loads(cleaned)
         except Exception as e:
             print(f"Architecture Generation Error: {e}")
-            return {}    
+            return {}

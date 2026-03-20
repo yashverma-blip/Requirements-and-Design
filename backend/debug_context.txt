@@ -1,0 +1,430 @@
+=== EXACT CONTEXT SENT TO LLM ===
+
+--- EXTRACTED TABLE DATA ---
+Mobile: | +1-408-718-1170
+Email: | rajesh.nair@jadeglobal.com
+ | Escalation Matrix - Marvell to Jade
+Escalation | Name | Role
+1st Level Escalation | Rajesh Nair | Customer Delivery Manager
+2nd Level Escalation | Amber Barber | AVP, Jade PMO
+3rd Level Escalation | Madhan Guna | Client Partner
+ | Escalation Matrix - Jade to Marvell
+Escalation | Name | Role
+1st Level Escalation | Janarjan Kandwal | Director, Management Information Systems
+2nd Level Escalation | Sarveswar Reddy Mulagari | Sr Director, Enterprise Applications
+----------------------------
+
+Docusign Envelope ID: 74EB6D97-ABAE-4BA1-9809-D132B8AFA90B
+MARVELL CONFIDENTIAL INFORMATION
+SECTION 3. COMPENSATION.
+3.1. Project Fees and Milestone Invoice Schedule.
+Subject to the terms and conditions of this SOW and the Agreement, and after completion of each Milestone and
+acceptance by Marvell, Company shall invoice Marvell for the Project on Fixed Fee basis.
+Estimated
+Location Role Start and End Dates Total Amount
+Hours
+• Solution Architect (Advisory)
+• Project Manager (Partial)
+June 02, 2025 to
+• Experience Cloud Lead
+• Onshore– 3190 hours $140,200
+• Experience Cloud Developer
+US/Canada November 21, 2025
+• QA Lead (Partial)
+• Offshore-
+• Integration Developer-Boomi
+India
+(Partial)
+Month Amount (USD)
+June 2025 $24,000
+July 2025 $24,000
+August 2025 $24,000
+September 2025 $24,000
+October 2025 $24,000
+November 2025 $20,200
+Total $140,200
+Estimated Fees: $140,200.00 USD for services based on Fixed fee and monthly invoice schedule.
+Fees invoiced by Jade Global shall be in accordance with the pricing above; provided, however, Jade Global shall not
+exceed the fixed fee of $140,200.00. Unless otherwise mutually agreed upon according to the Change Management
+Procedures, the total invoiced amounts for Milestones shall not exceed the amount of the Marvell Purchase Order or
+the Maximum Aggregate Fees. Any changes to the MIS will be managed through the Change Management Procedures
+specified in this SOW.
+3.2 Additional Fees. Marvell is not responsible for any additional fees under this SOW unless such additional
+fees are approved through the Change Management Procedures specified in this SOW.
+Marvell Statement of Work 042525
+
+o
+potential country of origin for products, and offering product information and lead times.
+Sl
+Object/ Functional Area Configuration Scope
+No.
+Enable Customer Self-
+1. Check All Prerequisites and Analysis on Org Setup
+o
+Service Portal
+Customer Self-Service Portal Build Community Template for Requirement
+o
+2.
+Template Complexity will be based on business requirement
+o
+3. Global Header Setup Community Header
+o
+Apply theme and styling as per inputs from Marvell Team using
+o
+4. Theme & Styling existing Salesforce community styles
+Use of standard customer community template
+o
+Setup all Security Access for All Objects
+o
+Org-Wide Community
+5. User Role/Access Control
+o
+Setting
+Setup visibility based on customer, order type, and user role
+o
+Setup Login Page
+o
+6. Security & Logging Complexity will be based on Logic Page Process and UI
+o
+Secure visibility & user access logging
+o
+Marvell Statement of Work 042525
+
+Docusign Envelope ID: 74EB6D97-ABAE-4BA1-9809-D132B8AFA90B
+MARVELL CONFIDENTIAL INFORMATION
+• Salesforce Standard Community Templates to be used. Custom CSS & Templates will not be used
+• Branding theme and style to be provided by Marvell team
+• Hybrid Agile will be used as the Implementation Methodology
+• The estimates have been created through high-level requirements. Jade will perform ‘Discovery’ phase with
+Marvell to validate & understand the requirements. Jade will true Up the estimates post this exercise and
+inform Marvell of any additional resource requirements & Cost changes.
+• Increase in scope will be taken up as a Change Request Process
+• Solution design document will be created during the Discovery Phase. Technical design document will be
+created during the Implementation Phase
+• All solutions will conform to Salesforce & other Third-Party Product capabilities & limitations & allowable
+customizations within the platform
+• Marvell will purchase relevant licenses, AppExchange or Third-Party Products as necessary before
+Development Sprint begins.
+• Marvell will assign a Project Manager to coordinate with relevant Stakeholders & decision makers. And
+make sure they are available during the Project for workshops, clarifications, Sign Off & validation
+1.3 COMPANY’S OBLIGATION: Company shall provide the Services and Deliverables described in accordance
+with the Specifications, the Documentation, and this SOW.
+1.4 PROJECT MANAGERS: Marvell and Company designate the following Project Managers to whom
+communications regarding the Services and Deliverables may be addressed and who have the authority to act on
+all aspects of the same; shall be available during standard business hours; and shall designate a backup contact
+for when the primary contact is not available.
+(a) Marvell Project Manager. The Marvell Project Manager is:
+Name: Sarveswar Reddy Mulagari
+Address: 5488 Marvell Lane
+City: Santa Clara
+State & Zip: CA 95054
+Phone: +1 (831) 5789791
+Mobile: +1 (831) 5789791
+Email: sreddy@marvell.com
+(b) Company Project Manager. The Company Project Manager is:
+Name: Rajesh Nair
+Address: 1731 Technology Drive, #350
+City: San Jose
+State & Zip: CA 95110
+Phone: +1-408-718-1170
+Marvell Statement of Work 042525
+
+--- EXTRACTED TABLE DATA ---
+Sl No. | Object/ Functional Area | 
+ |  | Configuration Scope
+ |  | 
+1. | Enable Customer Self- Service Portal | 
+ |  | Check All Prerequisites and Analysis on Org Setup o
+ |  | 
+2. | Customer Self-Service Portal Template | Build Community Template for Requirement o
+ |  | Complexity will be based on business requirement o
+3. | Global Header | Setup Community Header o
+4. | Theme & Styling | Apply theme and styling as per inputs from Marvell Team using o
+ |  | existing Salesforce community styles
+ |  | Use of standard customer community template o
+5. | Org-Wide Community Setting | Setup all Security Access for All Objects o
+ |  | User Role/Access Control o
+ |  | Setup visibility based on customer, order type, and user role o
+6. | Security & Logging | Setup Login Page o
+ |  | Complexity will be based on Logic Page Process and UI o
+ |  | Secure visibility & user access logging o
+----------------------------
+
+Docusign Envelope ID: 74EB6D97-ABAE-4BA1-9809-D132B8AFA90B
+MARVELL CONFIDENTIAL INFORMATION
+STATEMENT OF WORK
+PROJECT NAME: Marvell Salesforce Self Service Portal Project
+This Statement of Work (this “SOW”) is entered into on the date last signed by the parties below (the “SOW
+Effective Date”), by and between Marvell Semiconductor, Inc., a California corporation, and its affiliates with its
+principal place of business at 5488 Marvell Ln, Santa Clara, CA 95054 (“Marvell” or “Customer”) and Jade Global,
+Inc. , with its principal place of business at 1731 Technology Drive Suite 350 , San Jose , California 95110 , USA
+(“Service Provider”, “Company” or “Jade”). This SOW is attached and incorporated into the January 27, 2020
+Engineering Consulting Agreement (the “Agreement”) between the parties. This SOW is governed by the terms and
+conditions of the Agreement. Capitalized terms in this SOW that are not defined shall have the meanings given to
+them in the Agreement.
+The parties agree as follows:
+SECTION 1. SCOPE OF THE PROJECT. The following is a general description of the project covered by this
+SOW:
+1.1 Scope of Work (include Project Name, if applicable), Schedule. Service Provider will provide the
+following Services, and Deliverables for the Project pursuant to this SOW:
+Service Provider shall provide staff augmentation resources to Marvell Salesforce Self-Service Portal project.
+Service Provider’s consultants will design and develop a Self-Service Portal to enhance customer satisfaction and
+significantly reduce the operational burden on the Sales Operations team by minimizing repetitive inquiries. All
+project activities are internal to Marvell and will be overseen by a Marvell program manager, to include:
+Develop Customer Self-Service Portal to streamline the process of addressing frequently asked questions to
+o
+reduce the effort of the Sales Operations team.
+The portal will include functionalities such as providing detailed order status and delivery times, showing
+o
+potential country of origin for products, and offering product information and lead times.
+Sl
+Object/ Functional Area Configuration Scope
+No.
+Enable Customer Self-
+1. Check All Prerequisites and Analysis on Org Setup
+o
+Service Portal
+Customer Self-Service Portal Build Community Template for Requirement
+o
+2.
+Template Complexity will be based on business requirement
+o
+3. Global Header Setup Community Header
+o
+Apply theme and styling as per inputs from Marvell Team using
+o
+
+Docusign Envelope ID: 74EB6D97-ABAE-4BA1-9809-D132B8AFA90B
+MARVELL CONFIDENTIAL INFORMATION
+3.3 Payment. Subject to the terms and conditions hereof, each such proper undisputed invoice so submitted to
+Marvell shall be due and payable sixty (60) days after Marvell receives such invoice. Jade Global shall submit invoices
+to Marvell monthly.
+3.4 Marvell Purchase Order Requirement. Marvell shall have no obligation to pay any compensation to
+Company: (a) in connection with this SOW unless and until Marvell has issued to Company a Marvell Purchase Order
+covering such payment or (b) more than the total amounts specified in any Marvell Purchase Order.
+3.5 Reimbursement of Expenses. Marvell shall reimburse, at actuals, any expenses incurred towards travel /
+boarding / lodging of Jade Global personnel. Such travel / boarding / lodging must be pre-approved by Marvell and
+will be invoiced separately and/or along with the subsequent monthly invoice.
+3.6 Maximum Aggregate Fees under this Statement of Work. Notwithstanding anything to the contrary in the
+Agreement or this SOW, the maximum aggregate fees payable by Marvell to Company under this SOW is:
+$140,200.00 USD.
+3.7 Staff Resource Replacement. Within two weeks of notification that the Jade staff resource is permanently
+unavailable, Jade PMO will identify and propose at least one (1) replacement candidate to Marvell PMO for review
+and replacement.
+SECTION 4. TERM. Services Start and End Date: June 02, 2025 to November 21, 2025.
+SECTION 5. PERSONNEL ASSIGNED. Name (insert N/A if NOT applicable): N/A.
+This SOW may be executed in one or more counterparts, each of which shall be deemed an original, but all
+of which together shall constitute one and the same instrument. The parties agree that a facsimile of a signed
+counterpart shall be as effective and have the same force and effect as the original thereof.
+Executed by the parties’ authorized representatives as of the SOW Effective Date.
+MARVELL: SERVICE PROVIDER:
+Marvell Semiconductor, Inc. Jade Global, Inc.
+By: By:
+\s3\ \s2\
+Nishit Sahay
+Name: Name: Sudipta Bhattacharjee
+\n3\ \n2\
+VP, Chief Information Officer, IT
+Title: Title: Chief Growth Officer
+\t3\ \t2\
+June 9, 2025 June 9, 2025
+Date: Date:
+\d3\ \d2\
+\i1\
+Marvell Statement of Work 042525
+
+--- EXTRACTED TABLE DATA ---
+7. | Customer Onboarding | Setup Customer onboarding flow: Profile creation, role assignment, o
+ |  | access setup
+ |  | Complexity based on Onboarding Process Requirement o
+ |  | User registration approval o
+ |  | Automated role mapping o
+8. | Password Management | Build/Setup Change and Forgot Password Page o
+9. | Navigation Menu | Setup Navigation Menu for Business Process o
+ |  | Optimize navigation & menus for Business Process o
+10. | Setup Home Page | Home Page Setup including Header,Topics and Logo o
+11. | FAQ / Knowledge Access | Enable FAQ browsing/search (could include bot or simple keyword o
+ |  | search)
+ |  | Static FAQ content (order policies, technical specs, return policy) o
+ |  | FAQs grouped by types (Orders, Billing, Returns, etc.) o
+ |  | FAQ can be made configurable so that Admins can o
+ |  | add/remove/update the FAQ data
+12. | Oracle Integration (Middleware -Boomi)* | Integrate Order, Order Line, and Invoice data from Oracle to o
+ |  | Salesforce using Boomi (read-only)
+ |  | Configure read-only Lightning pages for displaying order details, o
+ |  | invoices
+ |  | View backlog orders (PO/SO/Item/Qty/Status) o
+ |  | Scheduled Ship Date, Hold Details, Lead Time, Invoice info o
+ |  | Report download functionality o
+----------------------------
+
+Docusign Envelope ID: 74EB6D97-ABAE-4BA1-9809-D132B8AFA90B
+MARVELL CONFIDENTIAL INFORMATION
+Implementation Timeline
+The implementation plan is 25-week timeline.
+Out of Scope:
+• Organizational change management (OCM) or Business Readiness activities, beyond monitoring project
+tasks for these categories of work
+• Project strategy planning and scope
+• Performance and time management of Marvell team members
+• UI/UX Design by Third-party Design Tools (Adobe, Figma etc.)
+• License Purchases for Salesforce, third-Party or AppExchange Product
+• Data Cleanup/ Data Deduplication
+• Oracle Integration (Middleware -Boomi)
+• Account creation process.
+• Shipment tracking – orders can be closed in Oracle days after shipping the order.
+• Delivery time estimates, Expedited delivery requests.
+• Inventory status visibility.
+• New products lead times - Customer can ask a question in customer portal for product details e.g. lead times.
+• Quote information, Billing information update
+• Bulk order discount information
+• Custom order pricing tool, Fee and charge details
+• Commercial invoice copy - Commercial invoices would only be available after shipment.
+• Accepted payment methods, Payment plan setup
+• FAQ content categories and documents are provided by the business
+• Data Migration of legacy data.
+1.2 CUSTOMER ASSUMPTIONS:
+• Marvell to provide required accesses and needed Infrastructure (required development testing environments,
+licenses etc.) to Jade Global Resources on time.
+• Marvell team will be available to help in project related discussions/clarifications.
+• Any additional changes to scope, schedule and requirements will be estimated for timeline, effort, and
+impacts/costs separately per the standard Change Management process.
+• Jade Global is not responsible for resolution of any product related technical issues related to the products in
+the projects managed by Jade Global personnel.
+• Jade Global will work directly with Marvell IT & Marvell PMO to resolve any product bugs impacting the
+project delivery.
+• Current systems architecture and business processes will serve as a baseline for the implementation phase
+Marvell Statement of Work 042525
+
+--- EXTRACTED TABLE DATA ---
+Name: | Sarveswar Reddy Mulagari
+Address: | 5488 Marvell Lane
+City: | Santa Clara
+State & Zip: | CA 95054
+Phone: | +1 (831) 5789791
+Mobile: | +1 (831) 5789791
+Email: | sreddy@marvell.com
+Name: | Rajesh Nair
+Address: | 1731 Technology Drive, #350
+City: | San Jose
+State & Zip: | CA 95110
+Phone: | +1-408-718-1170
+----------------------------
+
+Docusign Envelope ID: 74EB6D97-ABAE-4BA1-9809-D132B8AFA90B
+MARVELL CONFIDENTIAL INFORMATION
+Mobile: +1-408-718-1170
+Email: rajesh.nair@jadeglobal.com
+1.5 LOCATION SERVICES: Services shall be performed at the following location(s): Jade Global offices in
+US/Canda and India, or Work from home US or India (remote) as approved by Jade / Marvell.
+1.6 PROGRAM STRUCTURE:
+Jade works as part of Marvell IT on staff augmentation basis. Their work allocation and supervision will be performed
+by Marvell IT.
+1.7 COMMUNICATION PLAN:
+As part of the overall project and program governance, Jade resources will follow the communication plan as defined
+by Marvell.
+1.8 ISSUES AND ESCALATION MANAGEMENT:
+Marvell and Jade will follow the escalation as defined below for communication of any issues and concerns.
+Escalation Matrix - Marvell to Jade
+Escalation Name Role email ID
+1st Level Escalation Rajesh Nair Customer Delivery Manager Rajesh.Nair@jadeglobal.com
+2nd Level Escalation Amber Barber AVP, Jade PMO amber.barber@jadeglobal.com
+3rd Level Escalation Madhan Guna Client Partner madhan.guna@jadeglobal.com
+Escalation Matrix - Jade to Marvell
+Escalation Name Role email ID
+Director, Management
+1st Level Escalation Janarjan Kandwal jkandwal@marvell.com
+Information Systems
+Sarveswar Reddy Sr Director, Enterprise
+2nd Level Escalation sreddy@marvell.com
+Mulagari Applications
+1.9 Location of Services (City, State OR City, Country). Services shall be performed at the following location(s):
+Jade offices US/Canada and India or Work from home US/Canada and India (remote) as approved by Jade/Marvell.
+SECTION 2. SPECIFICATIONS. The Deliverables shall conform to the following Specifications, in addition to
+acceptance criteria in the Agreement:
+Marvell Statement of Work 042525
+
+--- EXTRACTED TABLE DATA ---
+Location | Role | Start and End Dates | Estimated Hours | Total Amount
+• Onshore– US/Canada • Offshore- India | • Solution Architect (Advisory) • Project Manager (Partial) • Experience Cloud Lead • Experience Cloud Developer • QA Lead (Partial) • Integration Developer-Boomi (Partial) | June 02, 2025 to November 21, 2025 | 3190 hours | $140,200
+ | Month |  |  | Amount (USD)
+June 2025 |  |  | $24,000 | 
+July 2025 |  |  | $24,000 | 
+August 2025 |  |  | $24,000 | 
+September 2025 |  |  | $24,000 | 
+October 2025 |  |  | $24,000 | 
+November 2025 |  |  | $20,200 | 
+Total |  |  | $140,200 | 
+----------------------------
+
+Docusign Envelope ID: 74EB6D97-ABAE-4BA1-9809-D132B8AFA90B
+MARVELL CONFIDENTIAL INFORMATION
+Setup Customer onboarding flow: Profile creation, role assignment,
+o
+access setup
+7. Customer Onboarding Complexity based on Onboarding Process Requirement
+o
+User registration approval
+o
+Automated role mapping
+o
+8. Password Management Build/Setup Change and Forgot Password Page
+o
+Setup Navigation Menu for Business Process
+o
+9. Navigation Menu
+Optimize navigation & menus for Business Process
+o
+10. Setup Home Page Home Page Setup including Header,Topics and Logo
+o
+Enable FAQ browsing/search (could include bot or simple keyword
+o
+search)
+Static FAQ content (order policies, technical specs, return policy)
+o
+11. FAQ / Knowledge Access
+FAQs grouped by types (Orders, Billing, Returns, etc.)
+o
+FAQ can be made configurable so that Admins can
+o
+add/remove/update the FAQ data
+Integrate Order, Order Line, and Invoice data from Oracle to
+o
+Salesforce using Boomi (read-only)
+Configure read-only Lightning pages for displaying order details,
+o
+Oracle Integration
+12. invoices
+(Middleware -Boomi)*
+View backlog orders (PO/SO/Item/Qty/Status)
+o
+Scheduled Ship Date, Hold Details, Lead Time, Invoice info
+o
+Report download functionality
+o
+Key Activities
+Design and Develop scalable Customer Self-Service Portal Implementation
+o
+Integration with Oracle via Boomi*
+o
+FAQ / Knowledge Article Access
+o
+Customer Onboarding Process
+o
+UI/UX Theming and Styling
+o
+Role-Based Data Visibility
+o
+Security & Audit Logging
+o
+Conduct Regression Testing
+o
+Process Improvements
+o
+Performance and Scalability Testing
+o
+Try & re-use existing licenses & apps for Cost optimization
+o
+Compliance Validation
+o
+Marvell Statement of Work 042525

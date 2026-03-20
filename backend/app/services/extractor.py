@@ -55,6 +55,99 @@
 
 
 
+# import os
+# import pdfplumber
+# from langchain_core.documents import Document 
+
+# class robust_extractor:
+#     def extract_documents(self, file_path: str):
+#         """
+#         Reads the ENTIRE file and returns ONE single Document object.
+#         This ensures text flow is maintained across pages.
+#         """
+#         if not os.path.exists(file_path):
+#             print(f"Error: File not found at {file_path}")
+#             return []
+            
+#         ext = os.path.splitext(file_path)[1].lower()
+#         full_text = ""
+
+#         try:
+#             print(f"   ...Reading full content from: {os.path.basename(file_path)}")
+            
+#             if ext == ".pdf":
+#                 with pdfplumber.open(file_path) as pdf:
+#                     for page in pdf.pages:
+#                         text = page.extract_text()
+#                         if text:
+#                             full_text += text + "\n"
+            
+#             elif ext == ".docx":
+#                 from langchain_community.document_loaders import Docx2txtLoader
+#                 loader = Docx2txtLoader(file_path)
+#                 docs = loader.load()
+#                 full_text = "\n".join([d.page_content for d in docs])
+
+#             # RETURN ONE BIG DOCUMENT
+#             return [Document(page_content=full_text, metadata={"source": file_path})]
+
+#         except Exception as e:
+#             print(f"CRITICAL ERROR reading {file_path}: {e}")
+#             return []
+
+
+# import os
+# import pdfplumber
+# from langchain_core.documents import Document 
+
+# class robust_extractor:
+#     def extract_documents(self, file_path: str):
+#         """
+#         Reads the ENTIRE file and returns ONE single Document object.
+#         Preserves text flow AND explicitly formats tables for LLM readability.
+#         """
+#         if not os.path.exists(file_path):
+#             print(f"Error: File not found at {file_path}")
+#             return []
+            
+#         ext = os.path.splitext(file_path)[1].lower()
+#         full_text = ""
+
+#         try:
+#             print(f"    ...Reading full content from: {os.path.basename(file_path)}")
+            
+#             if ext == ".pdf":
+#                 with pdfplumber.open(file_path) as pdf:
+#                     for page in pdf.pages:
+#                         # 1. Extract standard text
+#                         text = page.extract_text(x_tolerance=1, y_tolerance=1)
+#                         if text:
+#                             full_text += text + "\n\n"
+                        
+#                         # 2. Extract and format tables specifically
+#                         tables = page.extract_tables()
+#                         if tables:
+#                             full_text += "--- EXTRACTED TABLE DATA ---\n"
+#                             for table in tables:
+#                                 for row in table:
+#                                     # Clean up newlines inside individual cells and handle None values
+#                                     clean_row = [str(cell).replace('\n', ' ').strip() if cell else "" for cell in row]
+#                                     full_text += " | ".join(clean_row) + "\n"
+#                             full_text += "----------------------------\n\n"
+            
+#             elif ext == ".docx":
+#                 from langchain_community.document_loaders import Docx2txtLoader
+#                 loader = Docx2txtLoader(file_path)
+#                 docs = loader.load()
+#                 full_text = "\n".join([d.page_content for d in docs])
+
+#             # RETURN ONE BIG DOCUMENT
+#             return [Document(page_content=full_text, metadata={"source": file_path})]
+
+#         except Exception as e:
+#             print(f"CRITICAL ERROR reading {file_path}: {e}")
+#             return []
+
 import os
 import pdfplumber
 from langchain_core.documents import Document 
@@ -63,7 +156,7 @@ class robust_extractor:
     def extract_documents(self, file_path: str):
         """
         Reads the ENTIRE file and returns ONE single Document object.
-        This ensures text flow is maintained across pages.
+        Preserves text flow AND explicitly formats tables for LLM readability.
         """
         if not os.path.exists(file_path):
             print(f"Error: File not found at {file_path}")
@@ -73,14 +166,23 @@ class robust_extractor:
         full_text = ""
 
         try:
-            print(f"   ...Reading full content from: {os.path.basename(file_path)}")
+            print(f"    ...Reading full content from: {os.path.basename(file_path)}")
             
             if ext == ".pdf":
                 with pdfplumber.open(file_path) as pdf:
                     for page in pdf.pages:
-                        text = page.extract_text()
+                        text = page.extract_text(x_tolerance=1, y_tolerance=1)
                         if text:
-                            full_text += text + "\n"
+                            full_text += text + "\n\n"
+                        
+                        tables = page.extract_tables()
+                        if tables:
+                            full_text += "--- EXTRACTED TABLE DATA ---\n"
+                            for table in tables:
+                                for row in table:
+                                    clean_row = [str(cell).replace('\n', ' ').strip() if cell else "" for cell in row]
+                                    full_text += " | ".join(clean_row) + "\n"
+                            full_text += "----------------------------\n\n"
             
             elif ext == ".docx":
                 from langchain_community.document_loaders import Docx2txtLoader
@@ -88,7 +190,14 @@ class robust_extractor:
                 docs = loader.load()
                 full_text = "\n".join([d.page_content for d in docs])
 
-            # RETURN ONE BIG DOCUMENT
+            # --- NEW: TERMINAL LOGGING BLOCK ---
+            print(f"\n{'='*60}")
+            print(f"📄 EXTRACTED TEXT PREVIEW: {os.path.basename(file_path)}")
+            print(f"Total Length: {len(full_text)} characters")
+            print(f"Preview (First 500 chars):\n{full_text[:500]}...")
+            print(f"{'='*60}\n")
+            # -----------------------------------
+
             return [Document(page_content=full_text, metadata={"source": file_path})]
 
         except Exception as e:

@@ -28,11 +28,10 @@ function App() {
             
             {/* Naya route */}
             <Route path="/my-projects" element={<PrivateRoute><MyProjects /></PrivateRoute>} />
-            
             <Route path="/upload" element={<PrivateRoute><Upload /></PrivateRoute>} />
             <Route path="/analysis" element={<PrivateRoute><Analysis /></PrivateRoute>} />
             <Route path="/requirements" element={<PrivateRoute><Requirements /></PrivateRoute>} />
-            <Route path="/design" element={<PrivateRoute><DesignStudio /></PrivateRoute>} />
+            <Route path="/design" element={<DesignStudio />} />
             
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

@@ -1,36 +1,61 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { setProject, resetProject } from '../redux/projectSlice';
-import { uploadProjectFiles, getProjectStatus } from '../services/api';
+import { uploadProjectFiles, getProjectStatus, getAvailableModels } from '../services/api';
 import { 
   UploadCloud, FileText, CheckCircle, AlertCircle, 
-  Settings, Server, Cpu, Layers, Folder
+  Settings, Server, Cpu, Layers, Folder, RefreshCw
 } from 'lucide-react';
 
 const Upload = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   
-  // --- NAYA: Modal se bheja gaya data pakadna ---
   const location = useLocation();
-  // Agar kisi ne direct link khola, toh default naam generate ho jayega
   const projectName = location.state?.projectName || `Project_${Date.now()}`;
   const projectDescription = location.state?.description || '';
 
-  // File States
   const [rfpFile, setRfpFile] = useState(null);
   const [sowFile, setSowFile] = useState(null);
   
-  // Dropdown States
   const [serviceLine, setServiceLine] = useState('');
   const [sdlcModel, setSdlcModel] = useState('');
-  const [llmModel, setLlmModel] = useState('deepseek-coder:6.7b');
+  const [llmModel, setLlmModel] = useState('');
 
-  // Progress & Status States
-  const [status, setStatus] = useState('idle'); // idle, uploading, processing, error
+  // --- NEW: DYNAMIC MODELS STATE ---
+  const [availableModels, setAvailableModels] = useState([]);
+  const [modelsLoading, setModelsLoading] = useState(true);
+
+  const [status, setStatus] = useState('idle'); 
   const [progress, setProgress] = useState(0);
   const [errorMessage, setErrorMessage] = useState('');
+
+  // --- NEW: FETCH MODELS ON MOUNT ---
+  useEffect(() => {
+    const fetchModels = async () => {
+      try {
+        const res = await getAvailableModels();
+        if (res.status === 'success' && res.data.length > 0) {
+          setAvailableModels(res.data);
+          setLlmModel(res.data[0].name); // Set first model as default
+        } else {
+          // Fallback if empty
+          const fallback = [{ name: 'deepseek-coder:6.7b' }, { name: 'llama3.1:8b' }];
+          setAvailableModels(fallback);
+          setLlmModel(fallback[0].name);
+        }
+      } catch (error) {
+        console.error("Failed to fetch models", error);
+        const fallback = [{ name: 'deepseek-coder:6.7b' }, { name: 'llama3.1:8b' }];
+        setAvailableModels(fallback);
+        setLlmModel(fallback[0].name);
+      } finally {
+        setModelsLoading(false);
+      }
+    };
+    fetchModels();
+  }, []);
 
   const handleFileChange = (e, type) => {
     const file = e.target.files[0];
@@ -45,17 +70,15 @@ const Upload = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Validation
     if (!rfpFile || !sowFile) {
       setErrorMessage("Please upload both RFP and SOW documents.");
       return;
     }
-    if (!serviceLine || !sdlcModel) {
-      setErrorMessage("Please select a Service Line and SDLC Model.");
+    if (!serviceLine || !sdlcModel || !llmModel) {
+      setErrorMessage("Please select a Service Line, SDLC Model, and AI Engine.");
       return;
     }
 
-    // Reset old data
     dispatch(resetProject());
     setErrorMessage('');
     setStatus('uploading');
@@ -63,7 +86,6 @@ const Upload = () => {
 
     try {
       const formData = new FormData();
-      // --- NAYA: Modal wala naam backend ko bhej rahe hain ---
       formData.append('project_name', projectName);
       formData.append('rfp_file', rfpFile);
       formData.append('sow_file', sowFile);
@@ -71,13 +93,11 @@ const Upload = () => {
       formData.append('sdlc_model', sdlcModel);
       formData.append('llm_model', llmModel);
 
-      // Step 1: Upload Files
       const response = await uploadProjectFiles(formData);
       const projectId = response.project_id;
       
       setStatus('processing');
 
-      // Step 2: Start Dummy Progress Bar (up to 90%)
       const progressInterval = setInterval(() => {
         setProgress((oldProgress) => {
           if (oldProgress >= 90) return 90;
@@ -85,7 +105,6 @@ const Upload = () => {
         });
       }, 500);
 
-      // Step 3: Poll the Backend Status
       const pollStatus = async () => {
         try {
           const statusRes = await getProjectStatus(projectId);
@@ -94,7 +113,6 @@ const Upload = () => {
             clearInterval(progressInterval);
             setProgress(100);
             
-            // Save to Redux (Naam bhi save kar rahe hain)
             dispatch(setProject({ id: projectId, name: projectName, status: 'indexed' }));
             
             setTimeout(() => {
@@ -115,7 +133,6 @@ const Upload = () => {
         }
       };
 
-      // Start Polling
       pollStatus();
       
     } catch (error) {
@@ -129,14 +146,12 @@ const Upload = () => {
     <div className="min-h-screen bg-slate-50 flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-4xl w-full space-y-8">
         
-        {/* Header */}
         <div className="text-center">
           <div className="mx-auto h-12 w-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-4">
             <UploadCloud className="h-8 w-8" />
           </div>
           <h2 className="text-3xl font-extrabold text-slate-900">Initialize Workspace</h2>
           
-          {/* --- NAYA: Dikhana ki kis project me kaam ho raha hai --- */}
           <div className="mt-4 inline-flex items-center px-4 py-2 bg-white rounded-full shadow-sm border border-slate-200">
             <Folder className="w-4 h-4 text-blue-500 mr-2" />
             <span className="text-sm font-bold text-slate-700">Project: <span className="text-blue-600">{projectName}</span></span>
@@ -146,7 +161,6 @@ const Upload = () => {
 
         <form onSubmit={handleSubmit} className="bg-white shadow-xl shadow-slate-200/50 rounded-2xl p-8 border border-slate-100 space-y-8">
           
-          {/* --- SECTION 1: PROJECT CONFIGURATION --- */}
           <div>
              <h3 className="text-lg font-bold text-slate-800 flex items-center mb-4 border-b border-slate-100 pb-2">
                 <Settings className="w-5 h-5 mr-2 text-blue-600" /> Project Configuration
@@ -184,13 +198,13 @@ const Upload = () => {
                       className="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-slate-50 disabled:opacity-50"
                    >
                       <option value="">Select Methodology...</option>
-                      <option value="Agile">Agile (Scrum/Sprint)</option>
+                      <option value="Agile">Agile</option>
                       <option value="Waterfall">Waterfall</option>
-                      <option value="Hybrid">Hybrid</option>
-                      <option value="Kanban">Kanban</option>
+                      <option value="V-Model">V-Model</option>
                    </select>
                 </div>
 
+                {/* --- UPDATED: DYNAMIC AI ENGINE DROPDOWN --- */}
                 <div className="space-y-2">
                    <label className="text-sm font-semibold text-slate-700 flex items-center">
                       <Cpu className="w-4 h-4 mr-1 text-slate-400" /> AI Engine
@@ -198,32 +212,30 @@ const Upload = () => {
                    <select 
                       value={llmModel} 
                       onChange={(e) => setLlmModel(e.target.value)}
-                      disabled={status !== 'idle' && status !== 'error'}
+                      disabled={status !== 'idle' && status !== 'error' || modelsLoading}
                       className="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-slate-50 disabled:opacity-50"
                    >
-                      <optgroup label="Local / Open Source (Ollama)">
-                        <option value="deepseek-coder:6.7b">DeepSeek Coder 6.7B</option>
-                        <option value="llama3">Llama 3 (8B)</option>
-                        <option value="mistral">Mistral 7B</option>
-                      </optgroup>
-                      <optgroup label="Cloud / Paid">
-                        <option value="gpt-3.5-turbo">OpenAI GPT-3.5</option>
-                        <option value="gpt-4o">OpenAI GPT-4o</option>
-                      </optgroup>
+                      {modelsLoading ? (
+                        <option value="">Loading models...</option>
+                      ) : (
+                        availableModels.map((model, idx) => (
+                           <option key={idx} value={model.name}>
+                              {model.name} {model.details?.parameter_size ? `(${model.details.parameter_size})` : ''}
+                           </option>
+                        ))
+                      )}
                    </select>
                 </div>
 
              </div>
           </div>
 
-          {/* --- SECTION 2: DOCUMENT UPLOAD --- */}
           <div>
               <h3 className="text-lg font-bold text-slate-800 flex items-center mb-4 border-b border-slate-100 pb-2">
                   <FileText className="w-5 h-5 mr-2 text-blue-600" /> Project Documents
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 
-                {/* RFP Upload Box */}
                 <div className={`relative border-2 border-dashed rounded-xl p-6 flex flex-col items-center justify-center text-center transition-all ${rfpFile ? 'border-green-400 bg-green-50' : 'border-slate-300 hover:border-blue-400 hover:bg-slate-50'} ${(status === 'uploading' || status === 'processing') && 'opacity-50 pointer-events-none'}`}>
                   <input type="file" accept=".pdf" onChange={(e) => handleFileChange(e, 'rfp')} disabled={status === 'uploading' || status === 'processing'} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed" />
                   {rfpFile ? (
@@ -241,7 +253,6 @@ const Upload = () => {
                   )}
                 </div>
 
-                {/* SOW Upload Box */}
                 <div className={`relative border-2 border-dashed rounded-xl p-6 flex flex-col items-center justify-center text-center transition-all ${sowFile ? 'border-green-400 bg-green-50' : 'border-slate-300 hover:border-blue-400 hover:bg-slate-50'} ${(status === 'uploading' || status === 'processing') && 'opacity-50 pointer-events-none'}`}>
                   <input type="file" accept=".pdf" onChange={(e) => handleFileChange(e, 'sow')} disabled={status === 'uploading' || status === 'processing'} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed" />
                   {sowFile ? (
@@ -262,14 +273,12 @@ const Upload = () => {
               </div>
           </div>
 
-          {/* Error Message */}
           {errorMessage && (
             <div className="bg-red-50 text-red-600 p-4 rounded-lg flex items-center text-sm font-medium">
               <AlertCircle className="w-5 h-5 mr-2" /> {errorMessage}
             </div>
           )}
 
-          {/* --- PROGRESS BAR OR SUBMIT BUTTON --- */}
           {status === 'processing' || status === 'uploading' ? (
             <div className="bg-slate-50 rounded-xl p-6 border border-slate-200">
               <div className="flex justify-between items-center mb-2">

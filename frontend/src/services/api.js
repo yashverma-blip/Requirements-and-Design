@@ -12,6 +12,11 @@ axios.interceptors.request.use((config) => {
   return config;
 });
 
+export const getAvailableModels = async () => {
+  const response = await axios.get(`${API_URL}/models`);
+  return response.data;
+};
+
 // --- AUTH APIs ---
 export const loginUser = async (credentials) => {
   const response = await axios.post(`${API_URL}/auth/login`, credentials);

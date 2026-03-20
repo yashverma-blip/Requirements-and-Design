@@ -1,0 +1,736 @@
+```json
+{
+    "type": "agile",
+    "sprints": [
+        {
+            "name": "Sprint 1: Foundation & Security",
+            "goal": "Establish core data model and security for Customer Self-Service Portal",
+            "tasks": [
+                {
+                    "story_id": "US-101",
+                    "title": "Enable Customer Self-Service Portal",
+                    "user_story": "As a Salesforce Admin, I want to enable the Customer Self-Service Portal so that customers can access self-service capabilities.",
+                    "salesforce_context": {
+                        "object": "Experience Cloud",
+                        "feature": "Community Setup",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Enable Experience Cloud in Setup and configure basic community settings",
+                    "acceptance_criteria": [
+                        "Given Salesforce org, When admin enables Experience Cloud, Then Customer Self-Service Portal is available for configuration"
+                    ],
+                    "traceability": "EPIC-101"
+                },
+                {
+                    "story_id": "US-102",
+                    "title": "Configure Community Template",
+                    "user_story": "As a Salesforce Admin, I want to configure the standard Salesforce community template so that the portal has a consistent structure.",
+                    "salesforce_context": {
+                        "object": "Experience Cloud",
+                        "feature": "Community Template",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Select and configure standard Salesforce community template without custom CSS",
+                    "acceptance_criteria": [
+                        "Given Customer Self-Service Portal, When template is selected, Then standard template is applied successfully"
+                    ],
+                    "traceability": "EPIC-101"
+                },
+                {
+                    "story_id": "US-103",
+                    "title": "Setup Global Header",
+                    "user_story": "As a Salesforce Admin, I want to setup the global header so that customers see consistent branding and navigation.",
+                    "salesforce_context": {
+                        "object": "Experience Cloud",
+                        "feature": "Global Header",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure global header with Marvell branding and basic navigation elements",
+                    "acceptance_criteria": [
+                        "Given community template, When global header is configured, Then header displays consistently across all portal pages"
+                    ],
+                    "traceability": "EPIC-101"
+                },
+                {
+                    "story_id": "US-104",
+                    "title": "Configure Org-Wide Community Settings",
+                    "user_story": "As a Salesforce Admin, I want to configure org-wide community settings so that the portal operates within security boundaries.",
+                    "salesforce_context": {
+                        "object": "Experience Cloud",
+                        "feature": "Org-Wide Settings",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure sharing settings, guest user access, and community security settings",
+                    "acceptance_criteria": [
+                        "Given Experience Cloud setup, When org-wide settings are configured, Then community operates with proper security controls"
+                    ],
+                    "traceability": "EPIC-102"
+                },
+                {
+                    "story_id": "US-105",
+                    "title": "Setup User Role and Access Control",
+                    "user_story": "As a Salesforce Admin, I want to setup user roles and access control so that customers have appropriate permissions based on their role.",
+                    "salesforce_context": {
+                        "object": "User Management",
+                        "feature": "Role Hierarchy",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Create customer roles and configure permission sets for different access levels",
+                    "acceptance_criteria": [
+                        "Given user management setup, When roles are assigned, Then users have appropriate access based on their role"
+                    ],
+                    "traceability": "EPIC-102"
+                }
+            ]
+        },
+        {
+            "name": "Sprint 2: Portal UI and Navigation",
+            "goal": "Complete portal theming, home page, and navigation setup",
+            "tasks": [
+                {
+                    "story_id": "US-201",
+                    "title": "Configure Theme and Styling",
+                    "user_story": "As a Salesforce Admin, I want to configure theme and styling so that the portal reflects Marvell branding requirements.",
+                    "salesforce_context": {
+                        "object": "Experience Cloud",
+                        "feature": "Theme & Branding",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Apply Marvell branding colors, fonts, and styling using standard Salesforce theme options",
+                    "acceptance_criteria": [
+                        "Given community template, When theme is applied, Then portal displays Marvell branding consistently"
+                    ],
+                    "traceability": "EPIC-101"
+                },
+                {
+                    "story_id": "US-202",
+                    "title": "Setup Home Page",
+                    "user_story": "As a Customer, I want to access a well-designed home page so that I can easily navigate to key portal features.",
+                    "salesforce_context": {
+                        "object": "Experience Cloud",
+                        "feature": "Home Page",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure home page layout with key portal features and quick access links",
+                    "acceptance_criteria": [
+                        "Given community access, When customer logs in, Then home page displays with relevant navigation options"
+                    ],
+                    "traceability": "EPIC-101"
+                },
+                {
+                    "story_id": "US-203",
+                    "title": "Setup Navigation Menu",
+                    "user_story": "As a Customer, I want to have a clear navigation menu so that I can easily access different portal sections.",
+                    "salesforce_context": {
+                        "object": "Experience Cloud",
+                        "feature": "Navigation Menu",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Create navigation menu items for Orders, Invoices, FAQ, and Profile sections",
+                    "acceptance_criteria": [
+                        "Given portal access, When customer views navigation, Then menu items are clearly displayed and functional"
+                    ],
+                    "traceability": "EPIC-101"
+                },
+                {
+                    "story_id": "US-204",
+                    "title": "Configure Data Visibility",
+                    "user_story": "As a Salesforce Admin, I want to configure data visibility so that customers can only see their own data based on customer, order type, and user role.",
+                    "salesforce_context": {
+                        "object": "Security",
+                        "feature": "Data Visibility",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure sharing rules and criteria-based sharing for customer data access",
+                    "acceptance_criteria": [
+                        "Given customer data, When users access portal, Then they only see data appropriate to their customer account and role"
+                    ],
+                    "traceability": "EPIC-102"
+                },
+                {
+                    "story_id": "US-205",
+                    "title": "Implement Secure Login Page",
+                    "user_story": "As a Customer, I want to have a secure login page so that my access is properly authenticated and tracked.",
+                    "salesforce_context": {
+                        "object": "Experience Cloud",
+                        "feature": "Authentication",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure standard Salesforce authentication with secure login requirements",
+                    "acceptance_criteria": [
+                        "Given portal access attempt, When user enters credentials, Then login is processed securely with proper validation"
+                    ],
+                    "traceability": "EPIC-102"
+                }
+            ]
+        },
+        {
+            "name": "Sprint 3: Security and Field-Level Controls",
+            "goal": "Implement comprehensive security controls and audit logging",
+            "tasks": [
+                {
+                    "story_id": "US-301",
+                    "title": "Setup Audit Logging",
+                    "user_story": "As a Salesforce Admin, I want to setup audit logging so that user access and actions are tracked for security compliance.",
+                    "salesforce_context": {
+                        "object": "Security",
+                        "feature": "Audit Trail",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Enable login history, setup audit trail, and configure field history tracking for sensitive fields",
+                    "acceptance_criteria": [
+                        "Given portal usage, When users access the system, Then all access attempts and key actions are logged for audit purposes"
+                    ],
+                    "traceability": "EPIC-102"
+                },
+                {
+                    "story_id": "US-302",
+                    "title": "Configure Field-Level Security",
+                    "user_story": "As a Salesforce Admin, I want to configure field-level security so that sensitive data is protected based on user roles.",
+                    "salesforce_context": {
+                        "object": "Security",
+                        "feature": "Field-Level Security",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Set field-level permissions for sensitive customer and order data based on user roles",
+                    "acceptance_criteria": [
+                        "Given field-level security setup, When users access records, Then sensitive fields are hidden or read-only based on permissions"
+                    ],
+                    "traceability": "EPIC-102"
+                },
+                {
+                    "story_id": "US-303",
+                    "title": "Setup Sharing Rules",
+                    "user_story": "As a Salesforce Admin, I want to setup sharing rules so that customer data is accessible only to authorized users.",
+                    "salesforce_context": {
+                        "object": "Security",
+                        "feature": "Sharing Rules",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Create criteria-based sharing rules for customer account data and related records",
+                    "acceptance_criteria": [
+                        "Given sharing rules configuration, When users access data, Then records are shared based on defined criteria and user roles"
+                    ],
+                    "traceability": "EPIC-102"
+                },
+                {
+                    "story_id": "US-304",
+                    "title": "Build Customer Onboarding Flow",
+                    "user_story": "As a Customer, I want to complete an onboarding process so that I can get access to the self-service portal.",
+                    "salesforce_context": {
+                        "object": "Flow",
+                        "feature": "Customer Onboarding",
+                        "type": "Flow"
+                    },
+                    "implementation_hint": "Create guided onboarding flow with profile creation and initial setup steps",
+                    "acceptance_criteria": [
+                        "Given new customer registration, When onboarding flow is completed, Then customer profile is created and access is granted"
+                    ],
+                    "traceability": "EPIC-103"
+                },
+                {
+                    "story_id": "US-305",
+                    "title": "Create Profile Creation Process",
+                    "user_story": "As a Customer, I want to create my profile during onboarding so that my information is captured for portal access.",
+                    "salesforce_context": {
+                        "object": "User Management",
+                        "feature": "Profile Creation",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure profile creation fields and validation rules for customer information",
+                    "acceptance_criteria": [
+                        "Given onboarding process, When customer enters profile information, Then data is validated and saved successfully"
+                    ],
+                    "traceability": "EPIC-103"
+                }
+            ]
+        },
+        {
+            "name": "Sprint 4: Authentication and Role Management",
+            "goal": "Complete authentication setup and role-based access configuration",
+            "tasks": [
+                {
+                    "story_id": "US-401",
+                    "title": "Setup Role Assignment",
+                    "user_story": "As a Salesforce Admin, I want to setup role assignment so that customers receive appropriate access levels based on their business role.",
+                    "salesforce_context": {
+                        "object": "User Management",
+                        "feature": "Role Assignment",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Create role assignment logic and configure automatic role mapping based on customer type",
+                    "acceptance_criteria": [
+                        "Given customer profile creation, When role is assigned, Then user receives appropriate permissions for their role"
+                    ],
+                    "traceability": "EPIC-103"
+                },
+                {
+                    "story_id": "US-402",
+                    "title": "Configure Access Setup",
+                    "user_story": "As a Salesforce Admin, I want to configure access setup so that customers receive proper portal access after onboarding.",
+                    "salesforce_context": {
+                        "object": "User Management",
+                        "feature": "Access Management",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure user activation process and initial access permissions",
+                    "acceptance_criteria": [
+                        "Given role assignment, When access setup is complete, Then customer can log into portal with appropriate permissions"
+                    ],
+                    "traceability": "EPIC-103"
+                },
+                {
+                    "story_id": "US-403",
+                    "title": "Implement User Registration Approval",
+                    "user_story": "As a Salesforce Admin, I want to implement user registration approval so that only authorized customers gain portal access.",
+                    "salesforce_context": {
+                        "object": "User Management",
+                        "feature": "Registration Approval",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure approval workflow for new user registrations with admin notification",
+                    "acceptance_criteria": [
+                        "Given new registration, When approval process is followed, Then user account is activated only after admin approval"
+                    ],
+                    "traceability": "EPIC-103"
+                },
+                {
+                    "story_id": "US-404",
+                    "title": "Setup Automated Role Mapping",
+                    "user_story": "As a Salesforce Admin, I want to setup automated role mapping so that customer roles are assigned automatically based on business rules.",
+                    "salesforce_context": {
+                        "object": "Automation",
+                        "feature": "Role Mapping",
+                        "type": "Flow"
+                    },
+                    "implementation_hint": "Create automation to map customer types to appropriate portal roles",
+                    "acceptance_criteria": [
+                        "Given customer registration data, When automated mapping runs, Then appropriate role is assigned based on customer characteristics"
+                    ],
+                    "traceability": "EPIC-103"
+                },
+                {
+                    "story_id": "US-405",
+                    "title": "Configure Password Management",
+                    "user_story": "As a Customer, I want to manage my password so that I can maintain secure access to my account.",
+                    "salesforce_context": {
+                        "object": "Authentication",
+                        "feature": "Password Management",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure password policies and management settings using Salesforce standard authentication",
+                    "acceptance_criteria": [
+                        "Given user account, When password management is accessed, Then users can change passwords following security policies"
+                    ],
+                    "traceability": "EPIC-103"
+                }
+            ]
+        },
+        {
+            "name": "Sprint 5: Password Functionality and FAQ Foundation",
+            "goal": "Complete password features and begin FAQ/Knowledge setup",
+            "tasks": [
+                {
+                    "story_id": "US-501",
+                    "title": "Setup Change Password Functionality",
+                    "user_story": "As a Customer, I want to change my password so that I can update my login credentials when needed.",
+                    "salesforce_context": {
+                        "object": "Authentication",
+                        "feature": "Change Password",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure change password functionality with proper validation and security checks",
+                    "acceptance_criteria": [
+                        "Given authenticated user, When password change is requested, Then password is updated with proper validation"
+                    ],
+                    "traceability": "EPIC-103"
+                },
+                {
+                    "story_id": "US-502",
+                    "title": "Setup Forgot Password Functionality",
+                    "user_story": "As a Customer, I want to reset my password if I forget it so that I can regain access to my account.",
+                    "salesforce_context": {
+                        "object": "Authentication",
+                        "feature": "Forgot Password",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure forgot password flow with email verification and secure reset process",
+                    "acceptance_criteria": [
+                        "Given login attempt, When forgot password is selected, Then password reset process is initiated with proper verification"
+                    ],
+                    "traceability": "EPIC-103"
+                },
+                {
+                    "story_id": "US-503",
+                    "title": "Enable FAQ Browsing",
+                    "user_story": "As a Customer, I want to browse FAQs so that I can find answers to common questions about orders, billing, and returns.",
+                    "salesforce_context": {
+                        "object": "Knowledge",
+                        "feature": "FAQ Browsing",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Enable Knowledge articles and configure FAQ browsing interface in the portal",
+                    "acceptance_criteria": [
+                        "Given portal access, When customer navigates to FAQ, Then FAQ articles are displayed in browsable format"
+                    ],
+                    "traceability": "EPIC-104"
+                },
+                {
+                    "story_id": "US-504",
+                    "title": "Setup Search Functionality",
+                    "user_story": "As a Customer, I want to search FAQs so that I can quickly find specific information using keywords.",
+                    "salesforce_context": {
+                        "object": "Knowledge",
+                        "feature": "Search",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure Knowledge search functionality with keyword and category filtering",
+                    "acceptance_criteria": [
+                        "Given FAQ section, When customer enters search terms, Then relevant articles are displayed based on search criteria"
+                    ],
+                    "traceability": "EPIC-104"
+                },
+                {
+                    "story_id": "US-505",
+                    "title": "Configure Static FAQ Content",
+                    "user_story": "As a Salesforce Admin, I want to configure static FAQ content so that customers have access to order policies, technical specs, and return policies.",
+                    "salesforce_context": {
+                        "object": "Knowledge",
+                        "feature": "Article Management",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Create Knowledge articles for order policies, technical specifications, and return policies",
+                    "acceptance_criteria": [
+                        "Given Knowledge setup, When articles are created, Then static FAQ content is available for customer access"
+                    ],
+                    "traceability": "EPIC-104"
+                }
+            ]
+        },
+        {
+            "name": "Sprint 6: FAQ Organization and Oracle Integration Setup",
+            "goal": "Complete FAQ organization and begin Oracle integration planning",
+            "tasks": [
+                {
+                    "story_id": "US-601",
+                    "title": "Group FAQs by Types",
+                    "user_story": "As a Salesforce Admin, I want to group FAQs by types so that customers can easily navigate between Orders, Billing, and Returns categories.",
+                    "salesforce_context": {
+                        "object": "Knowledge",
+                        "feature": "Category Management",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Create Knowledge categories for Orders, Billing, and Returns and organize articles accordingly",
+                    "acceptance_criteria": [
+                        "Given FAQ articles, When categorized by type, Then customers can filter and browse by Orders, Billing, or Returns"
+                    ],
+                    "traceability": "EPIC-104"
+                },
+                {
+                    "story_id": "US-602",
+                    "title": "Make FAQ Data Configurable",
+                    "user_story": "As a Salesforce Admin, I want to make FAQ data configurable so that I can easily update content without developer assistance.",
+                    "salesforce_context": {
+                        "object": "Knowledge",
+                        "feature": "Content Management",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure Knowledge article management permissions for admin users",
+                    "acceptance_criteria": [
+                        "Given admin access, When FAQ content needs updates, Then articles can be edited and published by authorized users"
+                    ],
+                    "traceability": "EPIC-104"
+                },
+                {
+                    "story_id": "US-603",
+                    "title": "Setup Admin Updates for FAQ",
+                    "user_story": "As a Salesforce Admin, I want to setup admin update capabilities so that FAQ content can be maintained by business users.",
+                    "salesforce_context": {
+                        "object": "Knowledge",
+                        "feature": "Admin Management",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure user permissions and workflow for FAQ content updates",
+                    "acceptance_criteria": [
+                        "Given admin permissions, When content updates are needed, Then authorized users can modify and publish FAQ articles"
+                    ],
+                    "traceability": "EPIC-104"
+                },
+                {
+                    "story_id": "US-604",
+                    "title": "Plan Oracle Integration Architecture",
+                    "user_story": "As a Salesforce Architect, I want to plan the Oracle integration architecture so that Order, Order Line, and Invoice data can be properly integrated via Boomi middleware.",
+                    "salesforce_context": {
+                        "object": "Integration",
+                        "feature": "Architecture Planning",
+                        "type": "Design"
+                    },
+                    "implementation_hint": "Design integration architecture for Oracle to Salesforce data flow using Boomi middleware",
+                    "acceptance_criteria": [
+                        "Given integration requirements, When architecture is planned, Then technical design supports Oracle data integration"
+                    ],
+                    "traceability": "EPIC-105"
+                },
+                {
+                    "story_id": "US-605",
+                    "title": "Configure Read-Only Oracle Data Integration",
+                    "user_story": "As a Salesforce Admin, I want to configure read-only Oracle data integration so that Order, Order Line, and Invoice data flows from Oracle to Salesforce.",
+                    "salesforce_context": {
+                        "object": "Integration",
+                        "feature": "Data Integration",
+                        "type": "External"
+                    },
+                    "implementation_hint": "Configure Boomi middleware integration for Oracle to Salesforce data synchronization (read-only)",
+                    "acceptance_criteria": [
+                        "Given Oracle system, When integration is configured, Then Order, Order Line, and Invoice data flows to Salesforce"
+                    ],
+                    "traceability": "EPIC-105"
+                }
+            ]
+        },
+        {
+            "name": "Sprint 7: Oracle Integration and Lightning Pages",
+            "goal": "Complete Oracle integration and configure Lightning pages for data display",
+            "tasks": [
+                {
+                    "story_id": "US-701",
+                    "title": "Configure Lightning Pages for Order Details",
+                    "user_story": "As a Customer, I want to view order details on Lightning pages so that I can see comprehensive information about my orders.",
+                    "salesforce_context": {
+                        "object": "Order",
+                        "feature": "Lightning Page",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Create Lightning page layouts for Order object with integrated Oracle data display",
+                    "acceptance_criteria": [
+                        "Given order record, When Lightning page is viewed, Then order details are displayed with Oracle-integrated data"
+                    ],
+                    "traceability": "EPIC-105"
+                },
+                {
+                    "story_id": "US-702",
+                    "title": "Configure Lightning Pages for Invoice Details",
+                    "user_story": "As a Customer, I want to view invoice details on Lightning pages so that I can access my billing information.",
+                    "salesforce_context": {
+                        "object": "Invoice",
+                        "feature": "Lightning Page",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Create Lightning page layouts for Invoice object with Oracle invoice data",
+                    "acceptance_criteria": [
+                        "Given invoice record, When Lightning page is viewed, Then invoice details are displayed with Oracle data"
+                    ],
+                    "traceability": "EPIC-105"
+                },
+                {
+                    "story_id": "US-703",
+                    "title": "Enable Backlog Orders Viewing",
+                    "user_story": "As a Customer, I want to view backlog orders so that I can see PO/SO/Item/Qty/Status information for my orders.",
+                    "salesforce_context": {
+                        "object": "Order",
+                        "feature": "Backlog Display",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure list views and detail pages to display backlog order information from Oracle",
+                    "acceptance_criteria": [
+                        "Given customer access, When viewing orders, Then backlog information shows PO/SO/Item/Qty/Status data"
+                    ],
+                    "traceability": "EPIC-105"
+                },
+                {
+                    "story_id": "US-704",
+                    "title": "Display Scheduled Ship Dates",
+                    "user_story": "As a Customer, I want to see scheduled ship dates so that I can plan for order delivery.",
+                    "salesforce_context": {
+                        "object": "Order",
+                        "feature": "Shipping Information",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Add scheduled ship date fields to order Lightning pages with Oracle integration",
+                    "acceptance_criteria": [
+                        "Given order details, When ship date information is available, Then scheduled ship date is displayed"
+                    ],
+                    "traceability": "EPIC-105"
+                },
+                {
+                    "story_id": "US-705",
+                    "title": "Show Hold Details",
+                    "user_story": "As a Customer, I want to see hold details so that I understand why my order might be delayed.",
+                    "salesforce_context": {
+                        "object": "Order",
+                        "feature": "Hold Information",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure hold detail fields and display logic on order pages",
+                    "acceptance_criteria": [
+                        "Given order with holds, When viewing order details, Then hold information is clearly displayed"
+                    ],
+                    "traceability": "EPIC-105"
+                }
+            ]
+        },
+        {
+            "name": "Sprint 8: Order Information and Reporting",
+            "goal": "Complete order information display and add reporting capabilities",
+            "tasks": [
+                {
+                    "story_id": "US-801",
+                    "title": "Display Lead Times",
+                    "user_story": "As a Customer, I want to see lead times so that I can understand expected delivery timeframes.",
+                    "salesforce_context": {
+                        "object": "Order",
+                        "feature": "Lead Time Display",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Add lead time fields to order Lightning pages showing Oracle-provided lead time data",
+                    "acceptance_criteria": [
+                        "Given order information, When lead time data is available, Then lead time is displayed on order details"
+                    ],
+                    "traceability": "EPIC-105"
+                },
+                {
+                    "story_id": "US-802",
+                    "title": "Enable Invoice Information Viewing",
+                    "user_story": "As a Customer, I want to view invoice information so that I can access my billing details.",
+                    "salesforce_context": {
+                        "object": "Invoice",
+                        "feature": "Information Display",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure invoice Lightning pages with Oracle invoice data integration",
+                    "acceptance_criteria": [
+                        "Given customer access, When viewing invoices, Then invoice information is displayed with Oracle data"
+                    ],
+                    "traceability": "EPIC-105"
+                },
+                {
+                    "story_id": "US-803",
+                    "title": "Implement Report Download Functionality",
+                    "user_story": "As a Customer, I want to download reports so that I can have offline access to my order and invoice data.",
+                    "salesforce_context": {
+                        "object": "Reports",
+                        "feature": "Export Functionality",
+                        "type": "Standard"
+                    },
+                    "implementation_hint": "Configure report export functionality for order and invoice data with proper formatting",
+                    "acceptance_criteria": [
+                        "Given report generation, When download is requested, Then report is exported in appropriate format (CSV/PDF)"
+                    ],
+                    "traceability": "EPIC-105"
+                },
+                {
+                    "story_id": "US-901",
+                    "title": "Conduct Regression Testing",
+                    "user_story": "As a QA Engineer, I want to conduct comprehensive regression testing so that all portal components function correctly after changes.",
+                    "salesforce_context": {
+                        "object": "Testing",
+                        "feature": "Regression Testing",
+                        "type": "Process"
+                    },
+                    "implementation_hint": "Execute comprehensive test scenarios covering all portal features and integrations",
+                    "acceptance_criteria": [
+                        "Given portal functionality, When regression tests are executed, Then all features work as expected without regressions"
+                    ],
+                    "traceability": "NFR-001"
+                },
+                {
+                    "story_id": "US-902",
+                    "title": "Perform Performance and Scalability Testing",
+                    "user_story": "As a QA Engineer, I want to perform performance and scalability testing so that the portal handles expected user loads within Salesforce limits.",
+                    "salesforce_context": {
+                        "object": "Testing",
+                        "feature": "Performance Testing",
+                        "type": "Process"
+                    },
+                    "implementation_hint": "Execute load testing scenarios and validate performance against Salesforce governor limits",
+                    "acceptance_criteria": [
+                        "Given expected user load, When performance tests are run, Then portal performs within acceptable limits"
+                    ],
+                    "traceability": "NFR-002"
+                }
+            ]
+        },
+        {
+            "name": "Sprint 9: Compliance and Optimization",
+            "goal": "Ensure compliance validation and optimize licenses/apps",
+            "tasks": [
+                {
+                    "story_id": "US-903",
+                    "title": "Validate Compliance",
+                    "user_story": "As a Salesforce Architect, I want to validate compliance so that the implementation meets Salesforce platform standards and security requirements.",
+                    "salesforce_context": {
+                        "object": "Compliance",
+                        "feature": "Validation",
+                        "type": "Process"
+                    },
+                    "implementation_hint": "Review implementation against Salesforce best practices, security standards, and platform limitations",
+                    "acceptance_criteria": [
+                        "Given implementation review, When compliance validation is performed, Then all solutions conform to Salesforce standards"
+                    ],
+                    "traceability": "NFR-003"
+                },
+                {
+                    "story_id": "US-904",
+                    "title": "Optimize Licenses and Apps",
+                    "user_story": "As a Salesforce Admin, I want to optimize licenses and apps so that we minimize costs while meeting functional requirements.",
+                    "salesforce_context": {
+                        "object": "Licensing",
+                        "feature": "Optimization",
+                        "type": "Process"
+                    },
+                    "implementation_hint": "Review current licenses and AppExchange apps, identify opportunities for reuse and optimization",
+                    "acceptance_criteria": [
+                        "Given license inventory, When optimization review is complete, Then cost-effective license and app usage is achieved"
+                    ],
+                    "traceability": "NFR-004"
+                },
+                {
+                    "story_id": "US-905",
+                    "title": "Final Integration Testing",
+                    "user_story": "As a QA Engineer, I want to perform final integration testing so that Oracle integration works seamlessly with portal functionality.",
+                    "salesforce_context": {
+                        "object": "Testing",
+                        "feature": "Integration Testing",
+                        "type": "Process"
+                    },
+                    "implementation_hint": "Execute end-to-end testing scenarios covering Oracle integration with portal features",
+                    "acceptance_criteria": [
+                        "Given Oracle integration, When end-to-end tests run, Then data flows correctly between Oracle and Salesforce"
+                    ],
+                    "traceability": "EPIC-105"
+                },
+                {
+                    "story_id": "US-906",
+                    "title": "User Acceptance Testing",
+                    "user_story": "As a Business User, I want to perform user acceptance testing so that the portal meets business requirements.",
+                    "salesforce_context": {
+                        "object": "Testing",
+                        "feature": "UAT",
+                        "type": "Process"
+                    },
+                    "implementation_hint": "Coordinate UAT sessions with business stakeholders to validate portal functionality",
+                    "acceptance_criteria": [
+                        "Given portal functionality, When UAT is completed, Then business users confirm requirements are met"
+                    ],
+                    "traceability": "All Epics"
+                },
+                {
+                    "story_id": "US-907",
+                    "title": "Production Deployment Preparation",
+                    "user_story": "As a Salesforce Admin, I want to prepare for production deployment so that the portal can be safely launched.",
+                    "salesforce_context": {
+                        "object": "Deployment",
+                        "feature": "Production Prep",
+                        "type": "Process"
+                    },
+                    "implementation_hint": "Prepare deployment checklist, validate production readiness, and coordinate go-live activities",
+                    "acceptance_criteria": [
+                        "Given deployment preparation, When checklist is complete, Then portal is ready for production launch"
+                    ],
+                    "traceability": "All Epics"
+                }
+            ]
+        }
+    ]
+}
+```
